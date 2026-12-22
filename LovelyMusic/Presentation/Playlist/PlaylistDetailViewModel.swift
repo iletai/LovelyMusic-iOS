@@ -8,22 +8,16 @@ final class PlaylistDetailViewModel {
     @ObservationIgnored
     private var loadTask: Task<Void, Never>?
     @ObservationIgnored
-    private var loadMoreTask: Task<Void, Never>?
-    @ObservationIgnored
     private var removeSongsTask: Task<Void, Never>?
 
     private(set) var playlist: Playlist?
     private(set) var isLoading = false
-    private(set) var isLoadingMore = false
     private(set) var error: String?
-    private(set) var songsContinuation: String?
 
     var searchText: String = "" {
         didSet { updateFilteredSongs() }
     }
     private(set) var filteredSongs: [Song] = []
-
-    var hasMoreSongs: Bool { songsContinuation != nil }
 
     // Rename playlist
     var isRenamingPlaylist = false
@@ -36,7 +30,6 @@ final class PlaylistDetailViewModel {
 
     deinit {
         loadTask?.cancel()
-        loadMoreTask?.cancel()
         removeSongsTask?.cancel()
     }
 
@@ -57,39 +50,15 @@ final class PlaylistDetailViewModel {
                         return
                     }
                 }
-                let result = try await getPlaylistUseCase.execute(playlistId: playlistId)
+                let result = try await getPlaylistUseCase.execute(id: playlistId)
                 guard !Task.isCancelled else { return }
-                self.playlist = result.playlist
-                self.songsContinuation = result.continuation
+                self.playlist = result
                 self.updateFilteredSongs()
             } catch {
                 guard !Task.isCancelled else { return }
                 self.error = error.localizedDescription
             }
             isLoading = false
-        }
-    }
-
-    func loadMoreSongs() {
-        guard let token = songsContinuation, !isLoadingMore else { return }
-        isLoadingMore = true
-        loadMoreTask?.cancel()
-        loadMoreTask = Task { [weak self] in
-            guard let self, !Task.isCancelled else {
-                self?.isLoadingMore = false
-                return
-            }
-            do {
-                let result = try await getPlaylistUseCase.loadMoreSongs(continuation: token)
-                guard !Task.isCancelled else { return }
-                self.playlist?.songs.append(contentsOf: result.songs)
-                self.songsContinuation = result.nextContinuation
-                self.updateFilteredSongs()
-            } catch {
-                guard !Task.isCancelled else { return }
-                self.error = error.localizedDescription
-            }
-            isLoadingMore = false
         }
     }
 

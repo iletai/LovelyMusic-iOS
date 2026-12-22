@@ -67,8 +67,6 @@ final class APNsManager: NSObject, UNUserNotificationCenterDelegate {
             if let browseId = rawBrowseId { return .artist(browseId: browseId) }
         case "playlist":
             if let playlistId = rawPlaylistId { return .playlist(playlistId: playlistId) }
-        case "downloads":
-            return .downloads
         case "likedSongs":
             return .likedSongs
         default:

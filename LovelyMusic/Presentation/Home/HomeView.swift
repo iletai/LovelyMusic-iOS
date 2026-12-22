@@ -9,9 +9,6 @@ struct HomeView: View {
     @State private var minuteTick: Int = 0
     @Environment(PlayerViewModel.self) private var playerVM
     @Environment(PremiumManager.self) private var premiumManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
-    @Environment(ThemeManager.self) private var themeManager
-    @Environment(\.colorScheme) private var colorScheme
     /// Pause the freshness timer when Home is not the visible tab. ContentView
     /// keeps Home mounted (opacity-based tab switch) so `.onAppear` /
     /// `.onDisappear` will not fire on tab changes — `isTabActive` is the
@@ -20,7 +17,6 @@ struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var showPaywall = false
     @State private var homeScrollPosition = ScrollPosition(idType: String.self)
-    @Namespace private var chipNamespace
 
     init(viewModel: HomeViewModel) {
         self.viewModel = viewModel
@@ -67,42 +63,6 @@ struct HomeView: View {
                         Task { viewModel.refresh() }
                     }
                 } else {
-                    // Soft banner for prolonged InnerTube degraded state (polish-B2 #4).
-                    if let notice = viewModel.degradationNotice {
-                        HStack(spacing: Theme.Spacing.xs) {
-                            Image(systemName: "wifi.exclamationmark")
-                                .font(.caption)
-                                .foregroundStyle(.orange)
-                            Text(notice)
-                                .font(Theme.Typography.caption)
-                                .foregroundStyle(Theme.Colors.textSecondary)
-                            Spacer(minLength: 0)
-                        }
-                        .padding(.horizontal, Theme.Spacing.md)
-                        .padding(.vertical, Theme.Spacing.sm)
-                        .background(.orange.opacity(0.10))
-                        .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.small))
-                        .padding(.horizontal, Theme.Spacing.lg)
-                        .accessibilityElement(children: .combine)
-                    }
-
-                    // Seasonal Hero Banner (from CMS & Theme)
-                    if themeManager.isSeasonalThemeActive {
-                        SeasonalBannerView(
-                            config: themeManager.effectiveSeasonalTheme,
-                            preset: themeManager.activeSeasonalPreset
-                        )
-                    }
-
-                    // In-App Announcement Banner from CMS
-                    announcementBannerView
-
-                    // Filter chips
-                    chipCloudView
-
-                    // Editorial / Featured Playlists from CMS
-                    editorialSectionView
-
                     // polish-B5: subtle freshness subtitle near the chip cloud.
                     if let updated = lastUpdatedLabel {
                         Text(updated)
@@ -161,52 +121,6 @@ struct HomeView: View {
                         continueListeningSection
                     }
 
-                    // Mood & Genre chips
-                    // Hidden during chip filter: chip filter responses do not
-                    // refresh moods, and the select-path in `HomeViewModel`
-                    // intentionally leaves `moodAndGenres` untouched. Guarding
-                    // by `selectedChipId == nil` keeps the visible state
-                    // consistent with the data-model contract.
-                    if !viewModel.moodAndGenres.isEmpty, viewModel.selectedChipId == nil {
-                        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                            Text("Moods & Genres")
-                                .font(Theme.Typography.title3)
-                                .fontWeight(.semibold)
-                                .tracking(0.3)
-                                .foregroundStyle(Theme.Colors.textPrimary)
-                                .padding(.horizontal, Theme.Spacing.lg)
-
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                LazyHGrid(
-                                    rows: [
-                                        GridItem(.fixed(featureFlags.homeMoodGridRowHeight)),
-                                        GridItem(.fixed(featureFlags.homeMoodGridRowHeight)),
-                                    ],
-                                    spacing: Theme.Spacing.md
-                                ) {
-                                    ForEach(
-                                        Array(viewModel.moodAndGenres.enumerated()),
-                                        id: \.element.id
-                                    ) { index, mood in
-                                        NavigationLink(
-                                            value: Route.playlist(
-                                                playlistId: mood.browseEndpoint.browseId
-                                            )
-                                        ) {
-                                            moodChipLabel(mood)
-                                        }
-                                        .buttonStyle(.chipPress)
-                                        .frame(width: featureFlags.homeMoodItemWidth)
-                                        .accessibilityLabel("Browse \(mood.title)")
-                                        .chipAppear(index: index)
-                                    }
-                                }
-                                .padding(.horizontal, Theme.Spacing.lg)
-                            }
-                            .frame(height: featureFlags.homeMoodCarouselHeight)
-                        }
-                    }
-
                     ForEach(Array(viewModel.sections.enumerated()), id: \.element.id) {
                         index, section in
                         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
@@ -255,50 +169,6 @@ struct HomeView: View {
                         // Rhythm variation: tighter between carousel sections, more air before pivots
                         .padding(.top, index == 0 ? 0 : (section.isSongSection ? Theme.Spacing.sm : Theme.Spacing.xs))
 
-                        // Show inline ad after every N sections (CMS-configurable)
-                        if (index + 1) % featureFlags.adsSectionInterval == 0 {
-                            InlineFeedAdView()
-                                .padding(.vertical, Theme.Spacing.sm)
-                        }
-                    }
-
-                    if viewModel.hasMore {
-                        if viewModel.isLoadingMore {
-                            VStack(spacing: Theme.Spacing.sm) {
-                                ForEach(0..<3, id: \.self) { _ in
-                                    HStack(spacing: Theme.Spacing.md) {
-                                        ShimmerView(width: 48, height: 48)
-                                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                                            ShimmerView(height: 14)
-                                            ShimmerView(width: 120, height: 12)
-                                        }
-                                    }
-                                    .padding(.horizontal, Theme.Spacing.lg)
-                                }
-                            }
-                            .padding(.vertical, Theme.Spacing.md)
-                        } else {
-                            Color.clear
-                                .frame(height: 1)
-                                .task {
-                                    viewModel.loadMore()
-                                }
-                        }
-                    }
-
-                    if let _ = viewModel.loadMoreError {
-                        HStack(spacing: Theme.Spacing.sm) {
-                            Text("Failed to load more")
-                                .font(Theme.Typography.caption)
-                                .foregroundStyle(Theme.Colors.textTertiary)
-                            Button("Retry") {
-                                viewModel.loadMore()
-                            }
-                            .font(Theme.Typography.caption)
-                            .foregroundStyle(Theme.Colors.primary)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding()
                     }
                 }
             }
@@ -307,23 +177,7 @@ struct HomeView: View {
         .scrollPosition($homeScrollPosition)
         .dockHidingOnScroll()
         .dockSafeBottom()
-        .background {
-            if let seasonalGradient = themeManager.seasonalBackgroundGradient(for: colorScheme) {
-                seasonalGradient.ignoresSafeArea()
-            } else {
-                Theme.Colors.backgroundPrimary.ignoresSafeArea()
-            }
-        }
-        .overlay {
-            if themeManager.isSeasonalThemeActive && themeManager.effectiveSeasonalTheme.showAmbientParticles {
-                SeasonalParticleView(
-                    preset: themeManager.activeSeasonalPreset,
-                    count: themeManager.effectiveSeasonalTheme.particleCount,
-                    speedMultiplier: themeManager.effectiveSeasonalTheme.particleSpeedMultiplier,
-                    durationSeconds: themeManager.effectiveSeasonalTheme.particleDurationSeconds
-                )
-            }
-        }
+        .background(Theme.Colors.backgroundPrimary.ignoresSafeArea())
         .refreshable {
             viewModel.refresh()
         }
@@ -338,7 +192,6 @@ struct HomeView: View {
         // relative timestamp recomputes without waiting up to 60s.
         .task(id: TimerGate(isTabActive: isTabActive, isAppActive: scenePhase == .active)) {
             guard isTabActive, scenePhase == .active else { return }
-            themeManager.refreshCurrentSchedule()
             minuteTick &+= 1
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(60))
@@ -356,113 +209,6 @@ struct HomeView: View {
                 }
                 .accessibilityLabel("Settings")
                 .simultaneousGesture(TapGesture().onEnded { settingsIconTapped += 1 })
-            }
-        }
-    }
-
-    // MARK: - In-App Announcement Banner (from CMS)
-
-    @ViewBuilder
-    private var announcementBannerView: some View {
-        if let notice = featureFlags.activeAnnouncement {
-            HStack(alignment: .center, spacing: Theme.Spacing.sm) {
-                Image(systemName: notice.level == "warning" ? "exclamationmark.triangle.fill" : (notice.level == "critical" ? "exclamationmark.octagon.fill" : "info.circle.fill"))
-                    .font(.subheadline)
-                    .foregroundStyle(notice.level == "critical" ? .red : (notice.level == "warning" ? .orange : .blue))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(notice.message)
-                        .font(Theme.Typography.caption)
-                        .foregroundStyle(Theme.Colors.textPrimary)
-                        .lineLimit(2)
-                }
-
-                Spacer(minLength: 0)
-
-                if !notice.actionTitle.isEmpty, let url = URL(string: notice.actionURL) {
-                    Link(destination: url) {
-                        Text(notice.actionTitle)
-                            .font(Theme.Typography.caption.weight(.bold))
-                            .foregroundStyle(.blue)
-                    }
-                }
-            }
-            .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.sm)
-            .background((notice.level == "critical" ? Color.red : (notice.level == "warning" ? Color.orange : Color.blue)).opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.medium))
-            .padding(.horizontal, Theme.Spacing.lg)
-            .accessibilityElement(children: .combine)
-        }
-    }
-
-    // MARK: - Editorial / Featured Playlists (from CMS)
-
-    @ViewBuilder
-    private var editorialSectionView: some View {
-        if featureFlags.isEditorialEnabled {
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                HStack {
-                    Text("Editor's Picks")
-                        .font(Theme.Typography.title2)
-                        .foregroundStyle(Theme.Colors.textPrimary)
-                    Spacer()
-                }
-                .padding(.horizontal, Theme.Spacing.lg)
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: Theme.Spacing.md) {
-                        ForEach(featureFlags.editorial.featuredPlaylists) { item in
-                            NavigationLink(value: Route.playlist(playlistId: item.playlistId)) {
-                                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                                    ZStack(alignment: .topLeading) {
-                                        RoundedRectangle(cornerRadius: Theme.CornerRadius.medium)
-                                            .fill(
-                                                themeManager.seasonalCardGradient(for: colorScheme) ?? LinearGradient(
-                                                    colors: [Theme.Colors.brandGradientStart.opacity(0.85), Theme.Colors.brandGradientEnd.opacity(0.65)],
-                                                    startPoint: .topLeading,
-                                                    endPoint: .bottomTrailing
-                                                )
-                                            )
-                                            .frame(width: 200, height: 120)
-
-                                        VStack(alignment: .leading) {
-                                            if !item.badgeText.isEmpty {
-                                                Text(item.badgeText)
-                                                    .font(Theme.Typography.caption2.weight(.heavy))
-                                                    .foregroundStyle(.white)
-                                                    .padding(.horizontal, 6)
-                                                    .padding(.vertical, 2)
-                                                    .background(Color.black.opacity(colorScheme == .dark ? 0.35 : 0.65))
-                                                    .clipShape(Capsule())
-                                            }
-                                            Spacer()
-                                            Image(systemName: themeManager.seasonalIcon ?? "music.note.list")
-                                                .font(.title2)
-                                                .foregroundStyle(colorScheme == .dark ? Color.white.opacity(0.9) : Color.black.opacity(0.65))
-                                        }
-                                        .padding(Theme.Spacing.sm)
-                                    }
-
-                                    Text(item.title)
-                                        .font(Theme.Typography.headline)
-                                        .foregroundStyle(Theme.Colors.textPrimary)
-                                        .lineLimit(1)
-
-                                    if !item.subtitle.isEmpty {
-                                        Text(item.subtitle)
-                                            .font(Theme.Typography.caption2)
-                                            .foregroundStyle(Theme.Colors.textSecondary)
-                                            .lineLimit(1)
-                                    }
-                                }
-                                .frame(width: 200)
-                            }
-                            .buttonStyle(.tactileCard)
-                        }
-                    }
-                    .padding(.horizontal, Theme.Spacing.lg)
-                }
             }
         }
     }
@@ -584,128 +330,6 @@ struct HomeView: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.lg)
-    }
-
-    // MARK: - Chip Cloud
-
-    @ViewBuilder
-    private var chipCloudView: some View {
-        if !viewModel.chips.isEmpty {
-            ScrollViewReader { proxy in
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: Theme.Spacing.md) {
-                        ForEach(Array(viewModel.chips.enumerated()), id: \.element.id) {
-                            index,
-                            chip in
-                            chipButton(chip)
-                                .id(chip.id)
-                                .chipAppear(index: index)
-                        }
-                    }
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .padding(.vertical, Theme.Spacing.xxs)
-                }
-                .onChange(of: viewModel.selectedChipId) { _, newId in
-                    guard let newId else { return }
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.78)) {
-                        proxy.scrollTo(newId, anchor: .center)
-                    }
-                }
-            }
-        }
-    }
-
-    private func chipButton(_ chip: HomeChip) -> some View {
-        let isSelected = chip.id == viewModel.selectedChipId
-        return Button {
-            Task {
-                viewModel.selectChip(chip)
-            }
-        } label: {
-            Text(chip.title)
-                .font(Theme.Typography.subheadline.weight(.semibold))
-                .tracking(0.2)
-                .foregroundStyle(isSelected ? .white : Theme.Colors.textPrimary)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 10)
-                .background {
-                    if isSelected {
-                        Capsule()
-                            .fill(Theme.Colors.brandGradient)
-                            .shadow(
-                                color: Theme.Colors.brandGradientStart.opacity(0.35),
-                                radius: 10,
-                                y: 3
-                            )
-                            .matchedGeometryEffect(id: "chipSelector", in: chipNamespace)
-                    } else {
-                        Capsule()
-                            .fill(Theme.Colors.surfaceCard)
-                            .overlay(
-                                Capsule()
-                                    .strokeBorder(Theme.Colors.divider, lineWidth: 0.5)
-                            )
-                    }
-                }
-                .overlay {
-                    if isSelected {
-                        Capsule()
-                            .fill(
-                                LinearGradient(
-                                    colors: [.white.opacity(0.2), .clear],
-                                    startPoint: .top,
-                                    endPoint: .center
-                                )
-                            )
-                            .padding(1)
-                            .allowsHitTesting(false)
-                    }
-                }
-                .animation(.spring(response: 0.35, dampingFraction: 0.72), value: isSelected)
-        }
-        .buttonStyle(.chipPress)
-        .sensoryFeedback(.impact(weight: .light), trigger: isSelected)
-        .accessibilityLabel("\(chip.title) filter")
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    private func moodChipLabel(_ mood: MoodAndGenre) -> some View {
-        let chipColor = mood.color.map { Color(argb: $0) }
-        return Text(mood.title)
-            .font(.system(.subheadline, weight: .semibold))
-            .tracking(0.3)
-            .foregroundStyle(.white)
-            .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
-            .lineLimit(1)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 13)
-            .background {
-                ZStack {
-                    if let color = chipColor {
-                        LinearGradient(
-                            stops: [
-                                .init(color: color, location: 0),
-                                .init(color: color.opacity(0.65), location: 1),
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    } else {
-                        Theme.Colors.surfaceCard
-                    }
-                    LinearGradient(
-                        colors: [.white.opacity(0.18), .clear, .black.opacity(0.08)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.medium))
-            .overlay(
-                RoundedRectangle(cornerRadius: Theme.CornerRadius.medium)
-                    .strokeBorder(.white.opacity(0.15), lineWidth: 0.5)
-            )
     }
 
     // MARK: - Song Grid Section (Quick Picks style)
@@ -862,13 +486,6 @@ struct HomeView: View {
             .buttonStyle(.bouncy)
             .accessibilityLabel("Playlist: \(playlist.title)")
 
-        case .audiobook(let audiobook):
-            AudiobookTile(audiobook: audiobook)
-                .accessibilityLabel("Audiobook: \(audiobook.title)")
-
-        case .userChannel(let channel):
-            UserChannelTile(channel: channel)
-                .accessibilityLabel("Channel: \(channel.name)")
         }
     }
 

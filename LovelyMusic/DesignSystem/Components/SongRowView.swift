@@ -6,21 +6,17 @@ struct SongRowView: View {
     let isPlaying: Bool
     var showThumbnail: Bool = true
     var isFavorite: Bool = false
-    var downloadState: DownloadManager.DownloadState?
     let onTap: () -> Void
     var onPlayNext: (() -> Void)?
     var onAddToQueue: (() -> Void)?
     var onAddToPlaylist: (() -> Void)?
     var onToggleFavorite: (() -> Void)?
-    var onDownload: (() -> Void)?
-    var onRemoveDownload: (() -> Void)?
     /// Optional URL surfaced as the primary share target via SwiftUI's native
-    /// `ShareLink` in the row menu. Pass `song.youtubeURL` for YouTube-origin
-    /// songs. Set both this and `shareMessage` to nil to hide the Share menu
+    /// `ShareLink` in the row menu. Pass `song.link`. Set both this and `shareMessage` to nil to hide the Share menu
     /// item.
     var shareURL: URL?
     /// Optional fallback share text rendered when `shareURL` is nil (e.g.,
-    /// local-only songs without a YouTube origin). Mirrors the
+    /// local-only songs). Mirrors the
     /// `"\u{1F3B5} {title} - {artist}"` pattern used elsewhere in the app.
     var shareMessage: String?
     var onGoToArtist: (() -> Void)?
@@ -28,12 +24,11 @@ struct SongRowView: View {
 
     init(
         song: Song, trackNumber: Int? = nil, isPlaying: Bool = false, showThumbnail: Bool = true,
-        isFavorite: Bool = false, downloadState: DownloadManager.DownloadState? = nil,
+        isFavorite: Bool = false, 
         onTap: @escaping () -> Void,
         onPlayNext: (() -> Void)? = nil,
         onAddToQueue: (() -> Void)? = nil,
         onAddToPlaylist: (() -> Void)? = nil, onToggleFavorite: (() -> Void)? = nil,
-        onDownload: (() -> Void)? = nil, onRemoveDownload: (() -> Void)? = nil,
         shareURL: URL? = nil,
         shareMessage: String? = nil,
         onGoToArtist: (() -> Void)? = nil,
@@ -44,14 +39,11 @@ struct SongRowView: View {
         self.isPlaying = isPlaying
         self.showThumbnail = showThumbnail
         self.isFavorite = isFavorite
-        self.downloadState = downloadState
         self.onTap = onTap
         self.onPlayNext = onPlayNext
         self.onAddToQueue = onAddToQueue
         self.onAddToPlaylist = onAddToPlaylist
         self.onToggleFavorite = onToggleFavorite
-        self.onDownload = onDownload
-        self.onRemoveDownload = onRemoveDownload
         self.shareURL = shareURL
         self.shareMessage = shareMessage
         self.onGoToArtist = onGoToArtist
@@ -130,14 +122,6 @@ struct SongRowView: View {
 
                 if let onToggleFavorite {
                     FavoriteButton(isFavorite: isFavorite, action: onToggleFavorite)
-                }
-
-                if let downloadState {
-                    DownloadButton(
-                        state: downloadState,
-                        onDownload: { onDownload?() },
-                        onRemove: { onRemoveDownload?() }
-                    )
                 }
 
                 if hasMenuItems {

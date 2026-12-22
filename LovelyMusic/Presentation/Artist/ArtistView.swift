@@ -54,11 +54,6 @@ struct ArtistView: View {
                             .foregroundStyle(Theme.Colors.textPrimary)
                             .accessibilityAddTraits(.isHeader)
 
-                        if let subs = artist.subscriberCount {
-                            Text(subs)
-                                .font(Theme.Typography.subheadline)
-                                .foregroundStyle(Theme.Colors.textSecondary)
-                        }
                     }
 
                     PlayShuffleButtons(
@@ -118,7 +113,7 @@ struct ArtistView: View {
                                     onAddToQueue: { playerVM.addToQueue(song) },
                                     onAddToPlaylist: { songForPlaylist = song },
                                     onToggleFavorite: { Task { await playerVM.toggleFavorite(song: song) } },
-                                    shareURL: song.youtubeURL,
+                                    shareURL: song.link,
                                     shareMessage:
                                         "\u{1F3B5} \(song.title) - \(song.artistName)",
                                     onGoToAlbum: song.albumId.map { albumId in
@@ -133,25 +128,10 @@ struct ArtistView: View {
                                 )
                                 .padding(.horizontal, Theme.Spacing.lg)
                                 .staggeredAppear(index: index)
-                                .onAppear {
-                                    if showAllSongs && song.id == artist.songs.last?.id
-                                        && viewModel.hasMoreSongs
-                                    {
-                                        viewModel.loadMoreSongs()
-                                    }
-                                }
                             }
 
-                            if viewModel.isLoadingMore {
-                                ProgressView()
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, Theme.Spacing.sm)
-                            }
                         }
                     }
-
-                    // Inline ad between songs and albums
-                    InlineFeedAdView()
 
                     // Albums
                     if !artist.albums.isEmpty {

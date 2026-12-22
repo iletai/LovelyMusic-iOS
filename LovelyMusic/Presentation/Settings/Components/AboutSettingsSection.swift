@@ -21,11 +21,6 @@ struct AboutSettingsSection: View {
                         Text("Version \(appVersion)")
                             .font(Theme.Typography.caption)
                             .foregroundStyle(Theme.Colors.textTertiary)
-                        #if DEBUG || STAGING
-                        Text(FeatureFlagManager.buildConfiguration)
-                            .font(Theme.Typography.caption)
-                            .foregroundStyle(.orange)
-                        #endif
                     }
                     Spacer()
                     Image(systemName: "chevron.right")

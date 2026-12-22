@@ -3,8 +3,6 @@ import SwiftUI
 struct SearchView: View {
     @Bindable var viewModel: SearchViewModel
     @Environment(PlayerViewModel.self) private var playerVM
-    @Environment(DownloadManager.self) private var downloadManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
     @Environment(DIContainer.self) private var container
     @FocusState private var isSearchFocused: Bool
     @State private var songForPlaylist: Song?
@@ -31,7 +29,7 @@ struct SearchView: View {
             } else if hasVisibleResults {
                 searchResults
             } else if isSearchFocused && viewModel.query.isEmpty
-                && (!viewModel.searchHistory.isEmpty || !viewModel.trendingSuggestions.isEmpty)
+                && !viewModel.searchHistory.isEmpty
             {
                 searchHistorySection
             } else if !viewModel.query.isEmpty {
@@ -129,10 +127,6 @@ struct SearchView: View {
                 } else {
                     quickSearchChips
 
-                    if !viewModel.moodAndGenres.isEmpty {
-                        moodAndGenresGrid
-                    }
-
                     ForEach(Array(viewModel.exploreSections.enumerated()), id: \.element.id) {
                         index, section in
                         exploreSectionView(section, index: index)
@@ -150,8 +144,6 @@ struct SearchView: View {
         let chips: [(searchTerm: String, displayKey: String.LocalizationValue, icon: String)] = [
             ("Top Charts", "Top Charts", "chart.line.uptrend.xyaxis"),
             ("New Releases", "New Releases", "sparkles"),
-            ("Podcasts", "Podcasts", "mic.fill"),
-            ("Live", "Live", "antenna.radiowaves.left.and.right"),
         ]
 
         return VStack(alignment: .leading, spacing: Theme.Spacing.md) {
@@ -188,52 +180,6 @@ struct SearchView: View {
         .staggeredAppear(index: 0)
     }
 
-    private var moodAndGenresGrid: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Text("Moods & Genres")
-                .font(Theme.Typography.title3)
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .padding(.horizontal, Theme.Spacing.lg)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHGrid(
-                    rows: [GridItem(.fixed(44)), GridItem(.fixed(44))],
-                    spacing: Theme.Spacing.sm
-                ) {
-                    ForEach(Array(viewModel.moodAndGenres.enumerated()), id: \.element.id) {
-                        index, mood in
-                        NavigationLink(
-                            value: Route.playlist(playlistId: mood.browseEndpoint.browseId)
-                        ) {
-                            Text(mood.title)
-                                .font(Theme.Typography.subheadline)
-                                .fontWeight(.medium)
-                                .foregroundStyle(.white)
-                                .lineLimit(1)
-                                .padding(.horizontal, Theme.Spacing.lg)
-                                .padding(.vertical, Theme.Spacing.sm)
-                                .background {
-                                    if let color = mood.color.map({ Color(argb: $0) }) {
-                                        color.overlay(Color.black.opacity(0.15))
-                                    } else {
-                                        Theme.Colors.surfaceCard
-                                    }
-                                }
-                                .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.small))
-                        }
-                        .frame(width: 170)
-                        .accessibilityLabel("Browse \(mood.title)")
-                        .staggeredAppear(index: index)
-                    }
-                }
-                .padding(.horizontal, Theme.Spacing.lg)
-            }
-            .frame(height: 100)
-        }
-        .staggeredAppear(index: 1)
-    }
-
-    @ViewBuilder
     private func exploreSectionView(_ section: MusicSection, index: Int) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text(section.title)
@@ -329,11 +275,6 @@ struct SearchView: View {
                 .frame(width: 150)
             }
 
-        case .audiobook(let audiobook):
-            AudiobookTile(audiobook: audiobook)
-
-        case .userChannel(let channel):
-            UserChannelTile(channel: channel)
         }
     }
 
@@ -494,63 +435,12 @@ struct SearchView: View {
                         }
                     }
                 }
-
-                // Trending Searches
-                if !viewModel.trendingSuggestions.isEmpty {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                        HStack(spacing: Theme.Spacing.sm) {
-                            Image(systemName: "arrow.trend.up")
-                                .font(.caption)
-                                .foregroundStyle(Theme.Colors.textTertiary)
-                            Text("Trending")
-                                .font(Theme.Typography.headline)
-                                .foregroundStyle(Theme.Colors.textPrimary)
-                        }
-                        .padding(.horizontal, Theme.Spacing.lg)
-
-                        FlowLayout(spacing: Theme.Spacing.sm) {
-                            ForEach(viewModel.trendingSuggestions, id: \.self) { term in
-                                Button {
-                                    isSearchFocused = false
-                                    viewModel.query = term
-                                    Task { viewModel.search() }
-                                } label: {
-                                    Text(term)
-                                        .font(Theme.Typography.subheadline)
-                                        .foregroundStyle(Theme.Colors.textPrimary)
-                                        .padding(.horizontal, Theme.Spacing.lg)
-                                        .padding(.vertical, Theme.Spacing.sm)
-                                        .background(Theme.Colors.surfaceCard, in: Capsule())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel("Search trending: \(term)")
-                            }
-                        }
-                        .padding(.horizontal, Theme.Spacing.lg)
-                    }
-                } else if viewModel.isLoadingTrending {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                        ShimmerView().frame(width: 100, height: 20).padding(
-                            .horizontal, Theme.Spacing.lg)
-                        HStack(spacing: Theme.Spacing.sm) {
-                            ForEach(0..<4, id: \.self) { _ in
-                                ShimmerView()
-                                    .frame(width: 90, height: 32)
-                                    .clipShape(Capsule())
-                            }
-                        }
-                        .padding(.horizontal, Theme.Spacing.lg)
-                    }
-                }
             }
             .padding(.top, Theme.Spacing.md)
         }
         .dockSafeBottom()
         .scrollDismissesKeyboard(.interactively)
         .frame(maxHeight: .infinity, alignment: .top)
-        .task {
-            viewModel.loadTrending()
-        }
     }
 
     // MARK: - Suggestions
@@ -616,13 +506,10 @@ struct SearchView: View {
 
     // MARK: - Search Results
 
-    /// Songs filtered to exclude permanently unavailable, episodes, and invalid items.
+    /// Songs filtered to exclude ones that failed to load earlier in this session.
     private var playableSongs: [Song] {
         viewModel.results.songs.filter { song in
-            song.hasYouTubeOrigin
-                && !song.isEpisode
-                && (song.duration ?? 0) > 0
-                && !playerVM.unavailableSongIds.contains(song.id)
+            !playerVM.unavailableSongIds.contains(song.id)
         }
     }
 
@@ -660,7 +547,7 @@ struct SearchView: View {
             EmptyStateView(
                 icon: "music.note.slash",
                 title: "Songs unavailable",
-                message: "All results for this search are currently unavailable in your region"
+                message: "None of these songs could be played"
             )
         } else {
             // Generic no results
@@ -692,23 +579,13 @@ struct SearchView: View {
                             SongRowView(
                                 song: song,
                                 isPlaying: playerVM.currentSong?.id == song.id,
-                                downloadState: featureFlags.isDownloadEnabled
-                                    ? downloadManager.downloadState(for: song.id) : nil,
                                 onTap: {
                                     playerVM.play(song: song, fromQueue: playableSongs)
                                 },
                                 onPlayNext: { playerVM.playNext(song) },
                                 onAddToQueue: { playerVM.addToQueue(song) },
                                 onAddToPlaylist: { songForPlaylist = song },
-                                onDownload: featureFlags.isDownloadEnabled
-                                    ? {
-                                        downloadManager.downloadSong(song)
-                                    } : nil,
-                                onRemoveDownload: featureFlags.isDownloadEnabled
-                                    ? {
-                                        downloadManager.removeDownload(songId: song.id)
-                                    } : nil,
-                                shareURL: song.youtubeURL,
+                                shareURL: song.link,
                                 shareMessage: "\u{1F3B5} \(song.title) - \(song.artistName)",
                                 onGoToArtist: song.artistId.map { artistId in
                                     {
@@ -737,9 +614,6 @@ struct SearchView: View {
                         resultSectionHeader("Songs", icon: "music.note")
                     }
                 }
-
-                // Inline ad between songs and albums
-                InlineFeedAdView()
 
                 // Albums
                 if !viewModel.results.albums.isEmpty {
@@ -833,47 +707,6 @@ struct SearchView: View {
                     }
                 }
 
-                // Pagination
-                if let paginationError = viewModel.paginationError {
-                    VStack(spacing: Theme.Spacing.sm) {
-                        VStack(spacing: Theme.Spacing.xxs) {
-                            Text("Couldn't load more results")
-                                .font(Theme.Typography.subheadline)
-                                .foregroundStyle(Theme.Colors.textSecondary)
-                            Text(paginationError)
-                                .font(Theme.Typography.caption)
-                                .foregroundStyle(Theme.Colors.textTertiary)
-                                .multilineTextAlignment(.center)
-                                .lineLimit(2)
-                        }
-                        .accessibilityElement(children: .combine)
-
-                        Button("Retry") {
-                            viewModel.loadMore()
-                        }
-                        .font(Theme.Typography.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(Theme.Colors.primary)
-                        .frame(
-                            minWidth: Theme.SizeTokens.touchTarget,
-                            minHeight: Theme.SizeTokens.touchTarget
-                        )
-                        .contentShape(Rectangle())
-                        .accessibilityLabel("Retry loading more results")
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .padding(.vertical, Theme.Spacing.md)
-                } else if let continuation = viewModel.results.continuation {
-                    ProgressView()
-                        .tint(Theme.Colors.textSecondary)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .accessibilityLabel("Loading more results")
-                        .task(id: continuation) {
-                            viewModel.loadMore()
-                        }
-                }
             }
         }
         .id(viewModel.resultRevision)
@@ -948,12 +781,6 @@ struct SearchView: View {
                     .font(Theme.Typography.body)
                     .foregroundStyle(Theme.Colors.textPrimary)
                     .lineLimit(1)
-                if let subscribers = artist.subscriberCount {
-                    Text(subscribers)
-                        .font(Theme.Typography.caption)
-                        .foregroundStyle(Theme.Colors.textSecondary)
-                        .lineLimit(1)
-                }
             }
             Spacer()
             Image(systemName: "chevron.right")

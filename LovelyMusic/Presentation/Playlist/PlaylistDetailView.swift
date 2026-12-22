@@ -9,10 +9,6 @@ struct PlaylistDetailView: View {
     @State private var selectedSongs: Set<String> = []
     @State private var topSafeAreaInset: CGFloat = 0
     @Environment(PlayerViewModel.self) private var playerVM
-    @Environment(DownloadManager.self) private var downloadManager
-    @Environment(PremiumManager.self) private var premiumManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
-    @State private var showPaywall = false
     @State private var showRemoveSongsConfirmation = false
 
     init(
@@ -37,9 +33,6 @@ struct PlaylistDetailView: View {
                 topSafeAreaInset = newValue
             }
             .background(Theme.Colors.backgroundPrimary)
-            .fullScreenCover(isPresented: $showPaywall) {
-                PaywallView()
-            }
             .confirmationDialog(
                 "Remove \(selectedSongs.count) songs from playlist?",
                 isPresented: $showRemoveSongsConfirmation,
@@ -186,10 +179,6 @@ struct PlaylistDetailView: View {
                             isCurrentlyPlaying: isCurrentPlaying,
                             editMode: editMode,
                             isSelected: selectedSongs.contains(song.id),
-                            isDownloadEnabled: featureFlags.isDownloadEnabled,
-                            isDownloaded: downloadManager.isDownloaded(songId: song.id),
-                            canDownload: premiumManager.canDownload(
-                                currentCount: downloadManager.downloadCount),
                             onTap: {
                                 if editMode == .active {
                                     toggleSelection(song.id)
@@ -198,41 +187,10 @@ struct PlaylistDetailView: View {
                                 }
                             },
                             onPlayNext: { playerVM.playNext(song) },
-                            onAddToQueue: { playerVM.addToQueue(song) },
-                            onDownloadTap: {
-                                if downloadManager.isDownloaded(songId: song.id) {
-                                    downloadManager.removeDownload(songId: song.id)
-                                } else if premiumManager.canDownload(
-                                    currentCount: downloadManager.downloadCount)
-                                {
-                                    downloadManager.downloadSong(song)
-                                } else {
-                                    showPaywall = true
-                                }
-                            }
+                            onAddToQueue: { playerVM.addToQueue(song) }
                         )
-                        .onAppear {
-                            if searchText.isEmpty,
-                                song.id == viewModel.filteredSongs.last?.id,
-                                viewModel.hasMoreSongs
-                            {
-                                viewModel.loadMoreSongs()
-                            }
-                        }
-
-                        // Inline ad every N songs (CMS-configurable)
-                        if editMode == .inactive && (index + 1) % featureFlags.adsSongInterval == 0
-                            && index < viewModel.filteredSongs.count - 1
-                        {
-                            InlineFeedAdView()
-                        }
                     }
 
-                    if viewModel.isLoadingMore {
-                        ProgressView()
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, Theme.Spacing.md)
-                    }
                 }
             } else if viewModel.isLoading {
                 VStack(spacing: Theme.Spacing.lg) {
@@ -315,38 +273,6 @@ struct PlaylistDetailView: View {
                     .tint(Theme.Colors.error)
                 }
 
-                if featureFlags.isDownloadEnabled {
-                    Button {
-                        let songsToDownload = viewModel.filteredSongs.filter {
-                            selectedSongs.contains($0.id)
-                                && !downloadManager.isDownloaded(songId: $0.id)
-                        }
-                        let availableSlots =
-                            premiumManager.isPremium
-                            ? songsToDownload.count
-                            : max(
-                                0, premiumManager.freeDownloadLimit - downloadManager.downloadCount)
-
-                        if availableSlots == 0 && !songsToDownload.isEmpty {
-                            showPaywall = true
-                            return
-                        }
-
-                        for song in songsToDownload.prefix(availableSlots) {
-                            downloadManager.downloadSong(song)
-                        }
-                        if songsToDownload.count > availableSlots {
-                            showPaywall = true
-                        }
-                        withAnimation(Theme.AnimationPresets.smooth) {
-                            selectedSongs.removeAll()
-                            editMode = .inactive
-                        }
-                    } label: {
-                        Label("Download", systemImage: "arrow.down.circle")
-                    }
-                    .tint(Theme.Colors.brandGradientStart)
-                }
             }
             .font(Theme.Typography.subheadline.weight(.medium))
             .padding(.vertical, Theme.Spacing.md)
@@ -367,13 +293,9 @@ private struct PlaylistSongRowView: View {
     let isCurrentlyPlaying: Bool
     let editMode: EditMode
     let isSelected: Bool
-    let isDownloadEnabled: Bool
-    let isDownloaded: Bool
-    let canDownload: Bool
     let onTap: () -> Void
     let onPlayNext: () -> Void
     let onAddToQueue: () -> Void
-    let onDownloadTap: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
@@ -420,18 +342,7 @@ private struct PlaylistSongRowView: View {
                             } label: {
                                 Label("Add to Queue", systemImage: "text.badge.plus")
                             }
-                            if isDownloadEnabled {
-                                Button(action: onDownloadTap) {
-                                    if isDownloaded {
-                                        Label("Remove Download", systemImage: "trash")
-                                    } else if !canDownload {
-                                        Label("Download (Limit Reached)", systemImage: "lock.fill")
-                                    } else {
-                                        Label("Download", systemImage: "arrow.down.circle")
-                                    }
-                                }
-                            }
-                            if let url = song.youtubeURL {
+                            if let url = song.link {
                                 ShareLink(
                                     item: url,
                                     subject: Text(song.title),

@@ -6,7 +6,6 @@ enum Route: Hashable {
     case playlist(playlistId: String)
     case homeSection(MusicSection)
     case likedSongs
-    case downloads
     case settings
 }
 

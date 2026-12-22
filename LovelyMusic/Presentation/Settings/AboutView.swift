@@ -84,18 +84,18 @@ struct AboutView: View {
                 )
                 .padding(.horizontal, Theme.Spacing.lg)
 
-                // YouTube Content Notice
+                // Apple Music Notice
                 VStack(spacing: 0) {
-                    youTubeNoticeHeader
+                    appleMusicNoticeHeader
 
                     Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)
                         .padding(.leading, 58)
 
                     linkRow(
-                        icon: "play.rectangle.fill",
-                        iconColor: .red,
-                        title: "YouTube Terms of Service",
-                        url: "https://www.youtube.com/t/terms"
+                        icon: "doc.text.fill",
+                        iconColor: .pink,
+                        title: "Apple Media Services Terms",
+                        url: "https://www.apple.com/legal/internet-services/itunes/"
                     )
 
                     Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)
@@ -104,8 +104,8 @@ struct AboutView: View {
                     linkRow(
                         icon: "lock.shield.fill",
                         iconColor: .green,
-                        title: "Google Privacy Policy",
-                        url: "http://www.google.com/policies/privacy"
+                        title: "Apple Privacy Policy",
+                        url: "https://www.apple.com/legal/privacy/"
                     )
                 }
                 .background(Theme.Colors.surfaceCard)
@@ -122,9 +122,9 @@ struct AboutView: View {
                 )
                 .padding(.horizontal, Theme.Spacing.lg)
 
-                // Music Credits (CC BY 3.0 attribution — required by license)
+                // Lyrics credit
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    Text("Music Credits")
+                    Text("Lyrics")
                         .font(Theme.Typography.caption)
                         .foregroundStyle(Theme.Colors.textTertiary)
                         .textCase(.uppercase)
@@ -132,47 +132,20 @@ struct AboutView: View {
                         .padding(.horizontal, Theme.Spacing.lg)
 
                     VStack(alignment: .leading, spacing: 0) {
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                            Text("Kevin MacLeod — incompetech.com")
-                                .font(Theme.Typography.headline)
-                                .foregroundStyle(Theme.Colors.textPrimary)
-                            Text(
-                                "All bundled music is composed by Kevin MacLeod and used under the Creative Commons Attribution 3.0 Unported license (CC BY 3.0)."
-                            )
+                        Text("Synced lyrics are provided by the community LrcLib service.")
                             .font(Theme.Typography.caption)
                             .foregroundStyle(Theme.Colors.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(Theme.Spacing.lg)
+                            .padding(Theme.Spacing.lg)
 
                         Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)
                             .padding(.leading, 58)
 
                         linkRow(
-                            icon: "music.note.list",
+                            icon: "text.quote",
                             iconColor: Theme.Colors.brandGradientStart,
-                            title: "Source — archive.org/details/Incompetech",
-                            url: "https://archive.org/details/Incompetech"
-                        )
-
-                        Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)
-                            .padding(.leading, 58)
-
-                        linkRow(
-                            icon: "doc.plaintext.fill",
-                            iconColor: .orange,
-                            title: "License — CC BY 3.0",
-                            url: "https://creativecommons.org/licenses/by/3.0/"
-                        )
-
-                        Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)
-                            .padding(.leading, 58)
-
-                        linkRow(
-                            icon: "person.crop.circle.fill",
-                            iconColor: .indigo,
-                            title: "Composer — incompetech.com",
-                            url: "https://incompetech.com"
+                            title: "lrclib.net",
+                            url: "https://lrclib.net"
                         )
                     }
                     .background(Theme.Colors.surfaceCard)
@@ -180,12 +153,6 @@ struct AboutView: View {
                     .overlay(
                         RoundedRectangle(cornerRadius: Theme.CornerRadius.large)
                             .stroke(Theme.Colors.divider, lineWidth: Theme.SizeTokens.dividerThick)
-                    )
-                    .shadow(
-                        color: Theme.Shadows.small.color,
-                        radius: Theme.Shadows.small.radius,
-                        x: Theme.Shadows.small.x,
-                        y: Theme.Shadows.small.y
                     )
                     .padding(.horizontal, Theme.Spacing.lg)
                 }
@@ -261,7 +228,7 @@ struct AboutView: View {
         .buttonStyle(.plain)
     }
 
-    var youTubeNoticeHeader: some View {
+    var appleMusicNoticeHeader: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             HStack(spacing: Theme.Spacing.md) {
                 ZStack {
@@ -273,7 +240,7 @@ struct AboutView: View {
                         .foregroundStyle(Theme.Colors.brandGradientStart)
                 }
 
-                Text("YouTube Content")
+                Text("Apple Music")
                     .font(Theme.Typography.body)
                     .fontWeight(.semibold)
                     .foregroundStyle(Theme.Colors.textPrimary)
@@ -282,7 +249,7 @@ struct AboutView: View {
             }
 
             Text(
-                "This app uses YouTube API Services. All video and music content is provided by YouTube. By using this app, you agree to be bound by the Google Privacy Policy."
+                "Music, artwork and previews come from Apple Music through MusicKit. Playing full songs requires an Apple Music subscription. Apple Music is a trademark of Apple Inc."
             )
             .font(Theme.Typography.caption)
             .foregroundStyle(Theme.Colors.textTertiary)

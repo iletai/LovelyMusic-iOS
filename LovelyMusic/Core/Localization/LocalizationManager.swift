@@ -26,17 +26,6 @@ final class LocalizationManager {
             }
         }
 
-        /// Default InnerTube content language code (`hl`)
-        var contentLanguage: String { rawValue }
-
-        /// Default InnerTube region code (`gl`) paired with this language
-        var contentRegion: String {
-            switch self {
-            case .english: "US"
-            case .japanese: "JP"
-            case .vietnamese: "VN"
-            }
-        }
     }
 
     @ObservationIgnored
@@ -48,7 +37,7 @@ final class LocalizationManager {
             UserDefaults.standard.set(currentLanguage.rawValue, forKey: Self.defaultsKey)
             locale = Locale(identifier: currentLanguage.rawValue)
             refreshToken = UUID()
-            syncContentLocale(currentLanguage)
+            NotificationCenter.default.post(name: .settingsChanged, object: nil)
         }
     }
 
@@ -69,12 +58,5 @@ final class LocalizationManager {
             return String(localized: key)
         }
         return String(localized: key, bundle: bundle)
-    }
-
-    /// Sync InnerTube content language & region to match app language
-    private func syncContentLocale(_ lang: Language) {
-        UserDefaults.standard.set(lang.contentLanguage, forKey: "language")
-        UserDefaults.standard.set(lang.contentRegion, forKey: "region")
-        NotificationCenter.default.post(name: .settingsChanged, object: nil)
     }
 }

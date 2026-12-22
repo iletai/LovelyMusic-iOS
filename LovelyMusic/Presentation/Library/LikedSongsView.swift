@@ -6,11 +6,7 @@ struct LikedSongsView: View {
     @State private var editMode: EditMode = .inactive
     @State private var selectedSongs: Set<String> = []
     @Environment(PlayerViewModel.self) private var playerVM
-    @Environment(DownloadManager.self) private var downloadManager
-    @Environment(PremiumManager.self) private var premiumManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
     @State private var showBulkUnlikeConfirmation = false
-    @State private var showPaywall = false
     @State private var songForPlaylist: Song?
     @Environment(DIContainer.self) private var container
 
@@ -81,13 +77,6 @@ struct LikedSongsView: View {
                             index, song in
                             songRow(song: song, index: index)
 
-                            // Inline ad every N songs (CMS-configurable)
-                            if editMode == .inactive
-                                && (index + 1) % featureFlags.adsSongInterval == 0
-                                && index < filteredFavorites.count - 1
-                            {
-                                InlineFeedAdView()
-                            }
                         }
                     }
                     .padding(.vertical, Theme.Spacing.sm)
@@ -160,9 +149,6 @@ struct LikedSongsView: View {
                 .presentationDetents([.medium])
                 .presentationDragIndicator(.visible)
                 .presentationBackground(Theme.Colors.backgroundPrimary)
-        }
-        .fullScreenCover(isPresented: $showPaywall) {
-            PaywallView()
         }
     }
 
@@ -239,7 +225,7 @@ struct LikedSongsView: View {
                     ? {
                         viewModel.toggleFavorite(song: song)
                     } : nil,
-                shareURL: editMode == .inactive ? song.youtubeURL : nil,
+                shareURL: editMode == .inactive ? song.link : nil,
                 shareMessage: editMode == .inactive
                     ? "\u{1F3B5} \(song.title) - \(song.artistName)" : nil,
                 onGoToArtist: editMode == .inactive
@@ -291,37 +277,6 @@ struct LikedSongsView: View {
                 }
                 .tint(Theme.Colors.error)
 
-                if featureFlags.isDownloadEnabled {
-                    Button {
-                        let songsToDownload = viewModel.favorites.filter {
-                            selectedSongs.contains($0.id)
-                                && !downloadManager.isDownloaded(songId: $0.id)
-                        }
-                        let availableSlots =
-                            premiumManager.isPremium
-                            ? songsToDownload.count
-                            : max(0, premiumManager.freeDownloadLimit - downloadManager.downloadCount)
-
-                        if availableSlots == 0 && !songsToDownload.isEmpty {
-                            showPaywall = true
-                            return
-                        }
-
-                        for song in songsToDownload.prefix(availableSlots) {
-                            downloadManager.downloadSong(song)
-                        }
-                        if songsToDownload.count > availableSlots {
-                            showPaywall = true
-                        }
-                        withAnimation(Theme.AnimationPresets.smooth) {
-                            selectedSongs.removeAll()
-                            editMode = .inactive
-                        }
-                    } label: {
-                        Label("Download", systemImage: "arrow.down.circle")
-                    }
-                    .tint(Theme.Colors.brandGradientStart)
-                }
             }
             .font(Theme.Typography.subheadline.weight(.medium))
             .padding(.vertical, Theme.Spacing.md)

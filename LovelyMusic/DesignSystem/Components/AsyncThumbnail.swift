@@ -7,10 +7,8 @@ struct AsyncThumbnail: View {
     let size: CGFloat
     let cornerRadius: CGFloat
     // Use Environment for non-deprecated display scale instead of UIScreen.main.scale
-    @Environment(\.displayScale) private var displayScale
     @Environment(\.scrollPhase) private var scrollPhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(FeatureFlagManager.self) private var featureFlags
 
     init(url: String?, size: CGFloat = 48, cornerRadius: CGFloat = Theme.CornerRadius.small) {
         self.url = url
@@ -49,26 +47,19 @@ struct AsyncThumbnail: View {
     /// - Otherwise: 200ms standard fade.
     private var fadeDuration: Double {
         if reduceMotion { return 0 }
-        if featureFlags.scrollFastFadeDuringFling && scrollPhase.isFlinging {
+        if scrollPhase.isFlinging {
             return 0.06
         }
         return 0.20
     }
 
-    /// Shimmer with optional 3s timeout → music-note fallback. Prevents
-    /// indefinite shimmer from reading as "app is broken" when the image
-    /// request stalls silently. Gate behind the CMS flag so we can disable
-    /// the timeout remotely if it proves too aggressive on slow networks.
-    @ViewBuilder
+    /// Shimmer with a 3s timeout → music-note fallback. Prevents indefinite
+    /// shimmer from reading as "app is broken" when the image request stalls silently.
     private var shimmerPlaceholder: some View {
-        if featureFlags.scrollShimmerTimeoutEnabled {
-            ShimmerView()
-                .shimmerTimeout(seconds: 3) {
-                    placeholder
-                }
-        } else {
-            ShimmerView()
-        }
+        ShimmerView()
+            .shimmerTimeout(seconds: 3) {
+                placeholder
+            }
     }
 
     /// Build ImageRequest with resize processor matching display size
@@ -79,21 +70,12 @@ struct AsyncThumbnail: View {
         )
     }
 
-    /// Server-side resize for Google-hosted thumbnails.
-    /// lh3.googleusercontent.com and yt3.ggpht.com support =w{size} suffix.
-    /// i.ytimg.com uses path-based sizing — don't modify.
     private func thumbnailURL(_ urlString: String) -> URL? {
         guard let url = URL(string: urlString),
             let scheme = url.scheme,
             scheme == "http" || scheme == "https"
         else {
             return nil
-        }
-        if urlString.contains("lh3.googleusercontent.com") || urlString.contains("yt3.ggpht.com") {
-            let pixelSize = Int(size * displayScale)
-            // Strip everything from '=' onwards, then append =w{size}
-            let base = urlString.replacingOccurrences(of: #"=.*$"#, with: "", options: .regularExpression)
-            return URL(string: "\(base)=w\(pixelSize)")
         }
         return url
     }

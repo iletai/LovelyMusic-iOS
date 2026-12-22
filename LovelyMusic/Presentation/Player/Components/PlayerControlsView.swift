@@ -8,8 +8,6 @@ struct PlayerControlsView: View {
     let shuffleEnabled: Bool
     let repeatMode: AudioEngine.RepeatMode
     let dominantColor: Color
-    let isFreeUser: Bool
-    let remainingSkips: Int
     let currentSongId: String?
 
     let onShuffle: () -> Void
@@ -132,29 +130,16 @@ struct PlayerControlsView: View {
             Button {
                 onNext()
             } label: {
-                VStack(spacing: 2) {
-                    PulseIcon(
-                        .next,
-                        size: 26,
-                        color: Theme.Colors.textPrimary
-                    )
-                    if isFreeUser && remainingSkips <= 4 {
-                        Text("\(remainingSkips) left")
-                            .font(Theme.Typography.badge)
-                            .foregroundStyle(
-                                remainingSkips == 0
-                                    ? Theme.Colors.error
-                                    : Theme.Colors.textTertiary)
-                    }
-                }
+                PulseIcon(
+                    .next,
+                    size: 26,
+                    color: Theme.Colors.textPrimary
+                )
             }
             .frame(width: 44)
             .frame(minHeight: 56)
             .accessibilityLabel("Next track")
             .accessibilityHint("Double tap to go to next track")
-            .accessibilityValue(
-                isFreeUser ? "\(remainingSkips) skips remaining" : ""
-            )
 
             Spacer(minLength: Theme.Spacing.xxs)
 

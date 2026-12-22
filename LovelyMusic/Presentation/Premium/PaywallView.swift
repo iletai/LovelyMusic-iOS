@@ -3,16 +3,10 @@ import SwiftUI
 
 struct PaywallView: View {
     @Environment(PremiumManager.self) private var premiumManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
     @Environment(\.dismiss) private var dismiss
     @State private var selectedProduct: Product?
-    @State private var selectedDemoProduct: DemoProduct? = .lifetime
     @State private var isPurchasing = false
     @State private var showOfferCodeRedemption = false
-    @State private var showPurchaseAlert = false
-    @State private var purchaseAlertMessage = ""
-
-    private enum DemoProduct { case monthly, yearly, lifetime }
 
     var body: some View {
         // MARK: SafeArea — presented as fullScreenCover; dock not visible. Footer links rely on system home-indicator inset.
@@ -96,25 +90,11 @@ struct PaywallView: View {
                 }
 
                 VStack(spacing: Theme.Spacing.sm) {
-                    if featureFlags.paywallPromo.isEnabled && !featureFlags.paywallPromo.badgeText.isEmpty {
-                        Text(featureFlags.paywallPromo.badgeText)
-                            .font(Theme.Typography.caption2.weight(.bold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, Theme.Spacing.md)
-                            .padding(.vertical, Theme.Spacing.xxs)
-                            .background(Theme.Colors.warning)
-                            .clipShape(Capsule())
-                    }
-
-                    Text(featureFlags.paywallPromo.isEnabled && !featureFlags.paywallPromo.headline.isEmpty
-                         ? LocalizedStringKey(featureFlags.paywallPromo.headline)
-                         : "LovelyMusic Premium")
+                    Text("LovelyMusic Premium")
                         .font(Theme.Typography.title)
                         .foregroundStyle(Theme.Colors.textPrimary)
 
-                    Text(featureFlags.paywallPromo.isEnabled && !featureFlags.paywallPromo.subheadline.isEmpty
-                         ? LocalizedStringKey(featureFlags.paywallPromo.subheadline)
-                         : "Unlock the full music experience")
+                    Text("Unlock synced lyrics and support development")
                         .font(Theme.Typography.body)
                         .foregroundStyle(Theme.Colors.textSecondary)
                 }
@@ -128,9 +108,7 @@ struct PaywallView: View {
 
     private var featuresSection: some View {
         VStack(spacing: Theme.Spacing.md) {
-            ForEach(PremiumFeature.allCases.filter { feature in
-                feature != .offlinePlayback || featureFlags.isDownloadEnabled
-            }, id: \.rawValue) { feature in
+            ForEach(PremiumFeature.allCases, id: \.rawValue) { feature in
                 featureRow(feature: feature)
             }
         }
@@ -186,39 +164,20 @@ struct PaywallView: View {
                     .tint(Theme.Colors.brandGradientStart)
                     .padding(Theme.Spacing.xxl)
             } else if premiumManager.products.isEmpty {
-                demoProductCard(
-                    name: "Monthly",
-                    price: "$4.99",
-                    period: "/month",
-                    description: "Billed monthly, cancel anytime",
-                    isYearly: false,
-                    isSelected: selectedDemoProduct == .monthly
-                )
-                demoProductCard(
-                    name: "Yearly",
-                    price: "$29.99",
-                    period: "/year",
-                    description: "Save 50% compared to monthly",
-                    isYearly: true,
-                    isSelected: selectedDemoProduct == .yearly
-                )
-                if featureFlags.isLifetimeEnabled {
-                    demoProductCard(
-                        name: "Lifetime",
-                        price: "$79.99",
-                        period: "one-time",
-                        description: "Pay once, enjoy forever",
-                        isYearly: false,
-                        isSelected: selectedDemoProduct == .lifetime
-                    )
-                }
-            } else {
-                ForEach(premiumManager.products.filter { product in
-                    if product.id == PremiumManager.lifetimeProductID {
-                        return featureFlags.isLifetimeEnabled
+                VStack(spacing: Theme.Spacing.md) {
+                    Text("Subscription options are unavailable right now.")
+                        .font(Theme.Typography.subheadline)
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                        .multilineTextAlignment(.center)
+                    Button("Try Again") {
+                        Task { await premiumManager.loadProducts() }
                     }
-                    return true
-                }) { product in
+                    .font(Theme.Typography.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.Colors.brandGradientStart)
+                }
+                .padding(Theme.Spacing.xl)
+            } else {
+                ForEach(premiumManager.products) { product in
                     productCard(product: product)
                 }
             }
@@ -314,84 +273,8 @@ struct PaywallView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    private func demoProductCard(
-        name: LocalizedStringKey,
-        price: String,
-        period: LocalizedStringKey,
-        description: LocalizedStringKey,
-        isYearly: Bool,
-        isSelected: Bool
-    ) -> some View {
-        Button {
-            withAnimation(Theme.AnimationPresets.smooth) {
-                selectedDemoProduct = isYearly ? .yearly : .monthly
-            }
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        } label: {
-            HStack(spacing: Theme.Spacing.md) {
-                RadioDot(isSelected: isSelected)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text(name)
-                            .font(Theme.Typography.headline)
-                            .foregroundStyle(isSelected ? Theme.Colors.textPrimary : Theme.Colors.textSecondary)
-
-                        if isYearly {
-                            Text("SAVE 50%")
-                                .font(Theme.Typography.badge)
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Theme.Colors.brandGradient)
-                                .clipShape(Capsule())
-                        }
-                    }
-
-                    Text(description)
-                        .font(Theme.Typography.captionSecondary)
-                        .foregroundStyle(Theme.Colors.textTertiary)
-                        .lineLimit(1)
-                }
-
-                Spacer()
-
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text(price)
-                        .font(Theme.Typography.title3)
-                        .fontWeight(.bold)
-                        .foregroundStyle(isSelected ? Theme.Colors.brandGradientStart : Theme.Colors.textPrimary)
-
-                    Text(period)
-                        .font(Theme.Typography.captionSecondary)
-                        .foregroundStyle(Theme.Colors.textTertiary)
-                }
-            }
-            .padding(Theme.Spacing.lg)
-            .background(
-                isSelected
-                    ? Theme.Colors.brandGradientStart.opacity(0.08)
-                    : Theme.Colors.backgroundTertiary
-            )
-            .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.large))
-            .overlay(
-                RoundedRectangle(cornerRadius: Theme.CornerRadius.large)
-                    .stroke(
-                        isSelected
-                            ? AnyShapeStyle(Theme.Colors.brandGradient)
-                            : AnyShapeStyle(Theme.Colors.textTertiary.opacity(0.15)),
-                        lineWidth: isSelected ? 2 : 1
-                    )
-            )
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(isYearly ? "Yearly" : "Monthly") plan, \(price)")
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
     private var hasPurchasableSelection: Bool {
-        selectedProduct != nil || (premiumManager.products.isEmpty && selectedDemoProduct != nil)
+        selectedProduct != nil
     }
 
     private var purchaseButton: some View {
@@ -407,9 +290,6 @@ struct PaywallView: View {
                         }
                         isPurchasing = false
                     }
-                } else if selectedDemoProduct != nil {
-                    purchaseAlertMessage = "Demo mode — purchases are disabled in preview"
-                    showPurchaseAlert = true
                 } else {
                     return
                 }
@@ -488,11 +368,6 @@ struct PaywallView: View {
         }
         .padding(.bottom, Theme.Spacing.xl)
         .animation(Theme.AnimationPresets.gentle, value: premiumManager.purchaseError)
-        .alert("Notice", isPresented: $showPurchaseAlert) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(purchaseAlertMessage)
-        }
     }
 
     // MARK: - Footer
@@ -509,11 +384,7 @@ struct PaywallView: View {
             HStack(spacing: Theme.Spacing.lg) {
                 Link(
                     "Terms of Service",
-                    destination: URL(
-                        string: featureFlags.termsOfServiceURL.isEmpty
-                            ? "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
-                            : featureFlags.termsOfServiceURL
-                    ) ?? URL(string: "https://www.apple.com")!
+                    destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
                 )
                 .font(Theme.Typography.captionSecondary)
                 .foregroundStyle(Theme.Colors.textTertiary)
@@ -523,11 +394,7 @@ struct PaywallView: View {
 
                 Link(
                     "Privacy Policy",
-                    destination: URL(
-                        string: featureFlags.privacyPolicyURL.isEmpty
-                            ? "https://www.apple.com/legal/privacy/"
-                            : featureFlags.privacyPolicyURL
-                    ) ?? URL(string: "https://www.apple.com")!
+                    destination: URL(string: "https://www.iletai.qzz.io/policy#privacy-policy")!
                 )
                 .font(Theme.Typography.captionSecondary)
                 .foregroundStyle(Theme.Colors.textTertiary)
