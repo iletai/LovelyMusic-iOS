@@ -1,6 +1,7 @@
 import Foundation
 
 struct Song: Identifiable, Hashable, Codable {
+    /// Apple Music catalog identifier.
     let id: String
     let title: String
     let artistName: String
@@ -10,26 +11,13 @@ struct Song: Identifiable, Hashable, Codable {
     let duration: Int?
     let thumbnailURL: String?
     var isExplicit: Bool = false
-    var musicVideoType: String?
-    var isEpisode: Bool = false
-    var episodeOf: String?
-    var streamURL: String?
-    var streamContentLength: Int64?
+    /// 30-second preview used when the user has no Apple Music subscription.
+    var previewURL: String?
+    /// Public Apple Music link used for sharing.
+    var shareURL: String?
 
-    // Exclude transient stream data from persistence — URLs expire after ~6h.
-    private enum CodingKeys: String, CodingKey {
-        case id, title, artistName, artistId, albumName, albumId
-        case duration, thumbnailURL, isExplicit, musicVideoType
-        case isEpisode, episodeOf
-    }
-
-    var isVideo: Bool {
-        guard let musicVideoType else { return false }
-        // Only OMV (Original Music Video) and UGC (User Generated Content) have actual video.
-        // ATV (Album Track Video) is audio-only with static album art.
-        return musicVideoType == "MUSIC_VIDEO_TYPE_OMV"
-            || musicVideoType == "MUSIC_VIDEO_TYPE_UGC"
-    }
+    /// Public Apple Music link, nil when unknown.
+    var link: URL? { shareURL.flatMap(URL.init(string:)) }
 
     var formattedDuration: String {
         guard let duration else { return "--:--" }
@@ -38,30 +26,17 @@ struct Song: Identifiable, Hashable, Codable {
         return String(format: "%d:%02d", minutes, seconds)
     }
 
-    /// Format an arbitrary number of seconds as m:ss (used for share timestamps)
+    /// Format an arbitrary number of seconds as m:ss
     static func formatTimestamp(_ seconds: Int) -> String {
         let minutes = seconds / 60
         let secs = seconds % 60
         return String(format: "%d:%02d", minutes, secs)
     }
 
-    // MARK: - YouTube URLs
-
-    /// Whether this song has a valid YouTube origin (vs local-only)
-    var hasYouTubeOrigin: Bool {
-        // YouTube video IDs are exactly 11 chars: [A-Za-z0-9_-]
-        id.count == 11 && id.allSatisfy { $0.isLetter || $0.isNumber || $0 == "_" || $0 == "-" }
-    }
-
-    /// YouTube Music URL for sharing (nil if not a YouTube song)
-    var youtubeURL: URL? {
-        guard hasYouTubeOrigin else { return nil }
-        return URL(string: "https://music.youtube.com/watch?v=\(id)")
-    }
-
-    /// YouTube Music URL with timestamp for sharing (nil if not a YouTube song)
-    func youtubeURL(atSecond second: Int) -> URL? {
-        guard hasYouTubeOrigin else { return nil }
-        return URL(string: "https://music.youtube.com/watch?v=\(id)&t=\(second)s")
+    /// True for identifiers saved by earlier app versions (11-character alphanumeric
+    /// ids). Apple Music catalog ids are numeric, so these can never be played.
+    var isLegacyIdentifier: Bool {
+        id.count == 11 && id.contains { !$0.isNumber }
+            && id.allSatisfy { $0.isLetter || $0.isNumber || $0 == "_" || $0 == "-" }
     }
 }

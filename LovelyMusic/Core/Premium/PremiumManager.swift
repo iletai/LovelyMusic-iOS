@@ -24,23 +24,7 @@ final class PremiumManager {
     private static let iCloudPremiumKey = "isPremiumSynced"
     private static let subscriptionExpirationKey = "subscriptionExpirationDate"
     private static let cacheTimestampKey = "isPremiumCacheTimestamp"
-    private static let skipCountKey = "skipCount"
-    private static let skipResetDateKey = "skipCountResetDate"
     private static let cacheMaxAge: TimeInterval = 86400  // 24 hours
-
-    // MARK: - Free Tier Limits (defaults, overridden by CMS)
-    private static let defaultFreeSkipLimit = 6
-    private static let defaultFreeDownloadLimit = 5
-
-    var freeSkipLimit: Int {
-        featureFlagManager?.freeSkipLimit ?? Self.defaultFreeSkipLimit
-    }
-
-    var freeDownloadLimit: Int {
-        featureFlagManager?.freeDownloadLimit ?? Self.defaultFreeDownloadLimit
-    }
-
-    private let featureFlagManager: FeatureFlagManager?
 
     // MARK: - Published State
     private(set) var isPremium: Bool = false {
@@ -100,20 +84,6 @@ final class PremiumManager {
         }
     }
 
-    // MARK: - Dev Testing
-    /// Toggle via Settings (controlled by CMS dev_mode_enabled flag).
-    /// Only modifies in-memory state — never persists to UserDefaults.
-    var devPremiumOverride: Bool? = nil {
-        didSet {
-            if let override = devPremiumOverride {
-                isPremium = override
-            }
-        }
-    }
-
-    // MARK: - Skip Tracking (persisted to prevent bypass via force-quit)
-    private(set) var skipCount: Int = UserDefaults.standard.integer(forKey: "skipCount")
-
     // MARK: - Private
     @ObservationIgnored
     private var transactionListener: Task<Void, Never>?
@@ -125,11 +95,7 @@ final class PremiumManager {
     private let iCloudStore = NSUbiquitousKeyValueStore.default
 
     // MARK: - Init
-    init(
-        featureFlagManager: FeatureFlagManager? = nil,
-        redemptionFeedbackAutoClearInterval: TimeInterval = 6.0
-    ) {
-        self.featureFlagManager = featureFlagManager
+    init(redemptionFeedbackAutoClearInterval: TimeInterval = 6.0) {
         self.redemptionFeedbackAutoClearInterval = redemptionFeedbackAutoClearInterval
         // Trust local cache for instant launch UX, but only if not stale
         let localCached = UserDefaults.standard.bool(forKey: Self.premiumCacheKey)
@@ -282,30 +248,7 @@ final class PremiumManager {
     // MARK: - Feature Gating
 
     func canAccess(_ feature: PremiumFeature) -> Bool {
-        if let override = devPremiumOverride { return override }
-        return isPremium
-    }
-
-    var remainingSkips: Int {
-        isPremium ? .max : max(0, freeSkipLimit - skipCount)
-    }
-
-    func recordSkip() -> Bool {
-        guard !isPremium else { return true }
-        resetSkipsIfNeeded()
-        if skipCount >= freeSkipLimit { return false }
-        skipCount += 1
-        UserDefaults.standard.set(skipCount, forKey: Self.skipCountKey)
-        return true
-    }
-
-    func canDownload(currentCount: Int) -> Bool {
-        if let override = devPremiumOverride { return override }
-        return isPremium || currentCount < freeDownloadLimit
-    }
-
-    func maxAllowedQuality() -> String {
-        isPremium ? "high" : "medium"
+        isPremium
     }
 
     // MARK: - Helpers
@@ -424,17 +367,6 @@ final class PremiumManager {
                 expirationDate.timeIntervalSince1970, forKey: Self.subscriptionExpirationKey)
         } else {
             iCloudStore.removeObject(forKey: Self.subscriptionExpirationKey)
-        }
-    }
-
-    private func resetSkipsIfNeeded() {
-        let lastReset =
-            UserDefaults.standard.object(forKey: Self.skipResetDateKey) as? Date ?? .distantPast
-        let elapsed = Date().timeIntervalSince(lastReset)
-        if elapsed >= 3600 {
-            skipCount = 0
-            UserDefaults.standard.set(0, forKey: Self.skipCountKey)
-            UserDefaults.standard.set(Date(), forKey: Self.skipResetDateKey)
         }
     }
 }

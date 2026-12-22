@@ -19,8 +19,6 @@ enum MusicSectionItem: Identifiable, Hashable {
     case album(Album)
     case artist(Artist)
     case playlist(Playlist)
-    case audiobook(Audiobook)
-    case userChannel(UserChannel)
 
     var id: String {
         switch self {
@@ -28,8 +26,6 @@ enum MusicSectionItem: Identifiable, Hashable {
         case .album(let a): return "album-\(a.id)"
         case .artist(let a): return "artist-\(a.id)"
         case .playlist(let p): return "playlist-\(p.id)"
-        case .audiobook(let a): return "audiobook-\(a.id)"
-        case .userChannel(let u): return "userChannel-\(u.id)"
         }
     }
 }

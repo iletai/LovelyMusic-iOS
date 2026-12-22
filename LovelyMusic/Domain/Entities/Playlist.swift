@@ -7,10 +7,8 @@ struct Playlist: Identifiable, Hashable {
     let songCount: Int?
     var description: String?
     var songs: [Song]
+    /// True for playlists stored on this device; false for Apple Music playlists.
     let isLocal: Bool
-    /// True when this playlist represents a YouTube Music podcast show.
-    /// RustyPipe-aligned canonical reduction: `Podcast → Playlist{is_podcast:true}`.
-    let isPodcast: Bool
 
     init(
         id: String = UUID().uuidString,
@@ -19,8 +17,7 @@ struct Playlist: Identifiable, Hashable {
         songCount: Int? = nil,
         description: String? = nil,
         songs: [Song] = [],
-        isLocal: Bool = true,
-        isPodcast: Bool = false
+        isLocal: Bool = true
     ) {
         self.id = id
         self.title = title
@@ -29,6 +26,5 @@ struct Playlist: Identifiable, Hashable {
         self.description = description
         self.songs = songs
         self.isLocal = isLocal
-        self.isPodcast = isPodcast
     }
 }
