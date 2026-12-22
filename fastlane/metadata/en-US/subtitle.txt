@@ -1,1 +1,1 @@
-Curated offline music player
+Music player with lyrics

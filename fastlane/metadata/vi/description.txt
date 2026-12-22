@@ -1,46 +1,28 @@
-LovelyMusic là trình phát nhạc offline được thiết kế tinh tế, với
-thư viện chọn lọc các bản nhạc không lời CC BY 3.0 do
-Kevin MacLeod sáng tác (incompetech.com) và được cấp phép theo
-Creative Commons Attribution 3.0 (CC BY 3.0).
+LovelyMusic là trình phát được thiết kế tinh tế cho Apple Music. Duyệt danh mục, tìm kiếm bài hát, album, nghệ sĩ và danh sách phát, rồi nghe trong giao diện gọn gàng, nhanh, có lời bài hát đồng bộ và CarPlay.
 
-NỘI DUNG CÓ SẴN
-Bộ sưu tập chọn lọc gồm hơn 20 bản nhạc điện ảnh, ambient và
-tích cực, được đóng gói trực tiếp trong ứng dụng. Không tài khoản,
-không đăng ký, không streaming bên ngoài. Mở ứng dụng là nghe ngay.
+CÁCH HOẠT ĐỘNG
+LovelyMusic dùng MusicKit của Apple để truy cập Apple Music. Lần đầu mở ứng dụng, iOS sẽ hỏi quyền sử dụng tài khoản Apple Music của bạn.
+• Với gói đăng ký Apple Music đang hoạt động, bạn nghe trọn vẹn từng bài hát.
+• Nếu chưa đăng ký, bạn nghe bản xem trước 30 giây và có thể đăng ký qua ưu đãi chính thức của Apple.
+Gói Apple Music tách biệt với LovelyMusic và do Apple tính phí. LovelyMusic không bán hay mở khóa nội dung Apple Music.
 
-NGHE OFFLINE, MỌI NƠI
-Tất cả bản nhạc được lưu trong thiết bị và phát không cần kết nối
-internet — hoàn hảo cho chuyến bay, di chuyển và làm việc tập trung.
+KHÁM PHÁ
+Xem bảng xếp hạng, nhận gợi ý cá nhân (khi có Apple Music), tìm kiếm với gợi ý trực tiếp, mở trang album, nghệ sĩ và danh sách phát.
 
-THEO CÁCH CỦA BẠN
-Tạo danh sách phát tùy chỉnh, lưu bài hát yêu thích và xem lại
-bài đã nghe gần đây. Mọi dữ liệu đều ở trên thiết bị — không có
-gì được tải lên bất kỳ máy chủ nào.
+THƯ VIỆN TRÊN THIẾT BỊ
+Tạo danh sách phát, thích bài hát và xem lại bài đã nghe gần đây. Danh sách phát, bài yêu thích và lịch sử chỉ nằm trên thiết bị — không được tải lên đâu cả.
 
-HÁT THEO LỜI (KHI CÓ)
-Lời bài hát đồng bộ tùy chọn từ API cộng đồng LrcLib cho các bản
-nhạc có sẵn. Lời bài hát sáng lên theo thời gian thực khi nhạc phát.
+HÁT THEO LỜI
+Theo dõi lời bài hát đồng bộ theo thời gian thực cho các bài được hỗ trợ, do dịch vụ cộng đồng LrcLib cung cấp (tính năng của LovelyMusic Premium).
 
 LÁI XE CÙNG NHẠC
-Hỗ trợ CarPlay đầy đủ — duyệt thư viện và phát nhạc rảnh tay từ
-bảng điều khiển xe.
+Hỗ trợ CarPlay để duyệt và phát nhạc từ bảng điều khiển xe.
 
-THIẾT KẾ DÀNH CHO BẠN
-Giao diện tối giản, sạch sẽ với hoạt ảnh mượt mà, typography tinh
-tế và chế độ tối native. Không lộn xộn — chỉ có âm nhạc.
+VÀ HƠN THẾ
+Quản lý hàng đợi, xáo trộn, lặp lại, tốc độ phát, hẹn giờ tắt, chế độ tối và giao diện Đen thuần.
 
 PREMIUM LÀ TÙY CHỌN
-Premium hoàn toàn tùy chọn và mở khóa các tính năng nâng cao trên
-thư viện có sẵn: trải nghiệm liền mạch, chất lượng âm thanh tăng
-cường, equalizer, skip không giới hạn, và chủ đề UI tinh chỉnh.
-Mọi bản nhạc đều có sẵn mặc định — Premium chỉ nâng tầm trải nghiệm.
-
-CREDIT ÂM NHẠC
-Toàn bộ nhạc bởi Kevin MacLeod — incompetech.com — cấp phép theo
-CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
-Thông tin attribution đầy đủ, URL nguồn và bằng chứng giấy phép
-cho từng bản nhạc được hiển thị trong ứng dụng tại
-Cài đặt → Giới thiệu → Music Credits.
+LovelyMusic Premium mở khóa lời bài hát đồng bộ. Premium không bao gồm Apple Music và không bắt buộc để duyệt hay nghe nhạc.
 
 THÔNG TIN ĐĂNG KÝ
 • LovelyMusic Premium Hàng tháng: $4.99/tháng
@@ -50,6 +32,8 @@ THÔNG TIN ĐĂNG KÝ
 • Đăng ký tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước khi kết thúc kỳ hiện tại
 • Tài khoản sẽ bị tính phí gia hạn trong vòng 24 giờ trước khi kết thúc kỳ hiện tại
 • Bạn có thể quản lý và hủy đăng ký trong phần cài đặt tài khoản Apple ID sau khi mua
+
+Apple Music là nhãn hiệu của Apple Inc.
 
 Điều khoản sử dụng (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Chính sách bảo mật: https://www.iletai.qzz.io/policy#privacy-policy

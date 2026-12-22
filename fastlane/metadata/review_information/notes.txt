@@ -1,48 +1,31 @@
 ABOUT LOVELYMUSIC
-LovelyMusic is a music player application that provides a beautiful,
-privacy-focused listening experience. The app plays royalty-free music
-from curated collections.
+LovelyMusic is a music player for Apple Music built on Apple's MusicKit framework. All catalog content (songs, albums, artists, playlists, artwork and 30-second previews) comes from Apple Music through MusicKit. The app contains no other content source, no bundled music and no downloads.
 
-CONTENT LICENSING
-All music content in the app is royalty-free and properly licensed:
-• Tracks sourced from Pixabay Music (Pixabay Content License)
-• Tracks by Kevin MacLeod (Incompetech) under Creative Commons
-  Attribution 3.0 License — credited in-app
-• Custom artwork created by the development team
+WHAT THE REVIEWER SEES IS WHAT USERS GET
+• There are no hidden features, no demo or review mode, and no remote configuration or feature flags. The app does not fetch any configuration that can change behavior after review.
+• The only network requests are: Apple Music (MusicKit), artwork images from Apple's CDN, synced-lyrics lookups to the public LrcLib API (song title, artist and duration only), StoreKit, and optional push-notification token registration (only if the user allows notifications).
+• No advertising, no analytics SDKs, no tracking.
 
-No third-party copyrighted content (audio, video, or artwork) is
-included in the app, its screenshots, or previews.
-
-GUIDELINE 5.2.3 RESPONSE
-The app does not access any third-party streaming service. All audio
-content is either bundled within the app or hosted on our own server
-infrastructure. No unauthorized content access occurs.
-
-GUIDELINE 5.2.1 RESPONSE
-All album artwork displayed in the app, screenshots, and previews
-is original artwork created by the development team. No protected
-third-party album covers or copyrighted imagery is used.
+APPLE MUSIC ACCESS
+• On first launch the app shows an explanation screen with a "Continue" button, then the system Apple Music permission prompt (NSAppleMusicUsageDescription).
+• If access is denied, the app explains how to enable it and offers a button that opens Settings.
+• With an active Apple Music subscription, full songs play through ApplicationMusicPlayer. Without one, the app plays 30-second previews from the catalog and shows Apple's own subscription offer (MusicSubscriptionOffer). Please test with an Apple ID that has an Apple Music subscription to hear full songs; no separate login is needed inside the app because access is handled by iOS.
 
 TESTING INSTRUCTIONS
-• No account or login required
-• Launch the app to see the home screen with curated music sections
-• Tap any song to start playback
-• Use the search tab to find songs in the catalog
-• Create playlists in the Library tab
+1. Launch the app, finish the short onboarding and tap Continue to allow Apple Music access.
+2. Home shows charts (and personal recommendations when the account has Apple Music). Tap a song to play it.
+3. Open the Search tab, search for any artist, song or album, and open an album or artist page.
+4. Open the full player to see the queue, shuffle/repeat, sleep timer (Settings > Playback & Lyrics) and lyrics.
+5. Library tab: create a local playlist, like songs, see recently played. These are stored on the device only.
 
-SUBSCRIPTION INFORMATION
-LovelyMusic offers optional premium subscriptions via StoreKit 2:
-• Monthly: $4.99/month (auto-renewable)
-• Yearly: $29.99/year (auto-renewable)
-• Lifetime: $79.99 (non-consumable, one-time)
-Premium features: ad-free, high quality audio, unlimited skips,
-synced lyrics, equalizer.
-To test: Settings > Premium section. All IAP products configured
-in StoreKit sandbox.
+IN-APP PURCHASE
+LovelyMusic Premium (monthly, yearly, lifetime; StoreKit 2) unlocks synced lyrics only (lyrics come from the community LrcLib service). It does not unlock or sell Apple Music content, which requires a separate Apple Music subscription billed by Apple. All products can be tested in the sandbox via Settings > Premium.
+
+CARPLAY
+The app includes an audio CarPlay scene (browse recently played, favorites, playlists, suggestions; search; now playing) that uses the same player.
 
 PRIVACY
-All user data stored locally on-device. No personal data transmitted
-to third-party servers. No IDFA or tracking frameworks used.
+Playlists, favorites and history are stored on the device. No account is required.
 
 Privacy Policy: https://www.iletai.qzz.io/policy#privacy-policy
-Terms of Use: https://www.iletai.qzz.io/policy#terms-of-use
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -1,5 +1,4 @@
-• Improved audio streaming stability and faster playback buffering.
-• Enhanced search responsiveness and performance.
-• Added Continue Listening support to pick up right where you left off.
-• CarPlay audio experience and playback queue improvements.
-• General UI refinements, smoother scrolling, and bug fixes.
+• LovelyMusic now plays music from Apple Music through Apple's MusicKit: browse charts, search the catalog and open albums, artists and playlists.
+• Full songs with an Apple Music subscription; 30-second previews without one.
+• Synced lyrics, CarPlay, queue, sleep timer and playlists stored on your device.
+• Removed all other content sources, downloads and remote configuration.
