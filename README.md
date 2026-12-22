@@ -29,7 +29,6 @@ Everything the app shows comes from Apple Music. There is no review mode, no hid
 ## Getting started
 
 ```bash
-cp Secrets.plist.example LovelyMusic/Resources/Secrets.plist   # optional: push dispatcher URL
 xcodegen generate
 open LovelyMusic.xcodeproj
 ```

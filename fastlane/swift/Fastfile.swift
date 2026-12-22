@@ -6,7 +6,6 @@ class Fastfile: LaneFile {
     // MARK: - Properties
 
     var appIdentifier: String { "com.lovelymusic.app" }
-    var extensionIdentifier: String { "com.lovelymusic.app.NotificationService" }
     var xcodeproj: String { "LovelyMusic.xcodeproj" }
     var matchGitUrl: String { environmentVariable(get: "MATCH_GIT_URL") }
 
@@ -42,7 +41,7 @@ class Fastfile: LaneFile {
         let force = ProcessInfo.processInfo.environment["MATCH_FORCE"]?.lowercased() == "true" || !readonly
         let keychainPath = environmentVariable(get: "KEYCHAIN_PATH")
         let keychainPassword = environmentVariable(get: "KEYCHAIN_PASSWORD")
-        let appIdentifiers = [appIdentifier, extensionIdentifier]
+        let appIdentifiers = [appIdentifier]
 
         if !keychainPath.isEmpty {
             syncCodeSigning(
@@ -86,8 +85,6 @@ class Fastfile: LaneFile {
         let envProfileName = environmentVariable(get: "sigh_\(appIdentifier)_appstore_profile-name")
         let profileSpecifier = envProfileName.isEmpty ? "match AppStore \(appIdentifier)" : envProfileName
 
-        let envExtProfileName = environmentVariable(get: "sigh_\(extensionIdentifier)_appstore_profile-name")
-        let extProfileSpecifier = envExtProfileName.isEmpty ? "match AppStore \(extensionIdentifier)" : envExtProfileName
         let teamId = environmentVariable(get: "APPLE_TEAM_ID")
 
         buildApp(
@@ -103,8 +100,7 @@ class Fastfile: LaneFile {
                 "signingStyle": "manual",
                 "teamID": teamId,
                 "provisioningProfiles": [
-                    appIdentifier: profileSpecifier,
-                    extensionIdentifier: extProfileSpecifier
+                    appIdentifier: profileSpecifier
                 ]
             ]),
             destination: .userDefined("generic/platform=iOS"),
@@ -214,7 +210,7 @@ class Fastfile: LaneFile {
                 inHouse: .userDefined(false)
             )
         }
-        syncCodeSigning(type: "appstore", appIdentifier: [appIdentifier, extensionIdentifier], gitUrl: matchGitUrl)
-        syncCodeSigning(type: "development", appIdentifier: [appIdentifier, extensionIdentifier], gitUrl: matchGitUrl)
+        syncCodeSigning(type: "appstore", appIdentifier: [appIdentifier], gitUrl: matchGitUrl)
+        syncCodeSigning(type: "development", appIdentifier: [appIdentifier], gitUrl: matchGitUrl)
     }
 }

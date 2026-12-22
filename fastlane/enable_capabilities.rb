@@ -46,7 +46,7 @@ rescue => e
   puts "Could not fetch existing capabilities: #{e.message}"
 end
 
-required_capabilities = ["PUSH_NOTIFICATIONS", "ICLOUD"]
+required_capabilities = ["ICLOUD"]
 
 required_capabilities.each do |cap|
   if capabilities.include?(cap)

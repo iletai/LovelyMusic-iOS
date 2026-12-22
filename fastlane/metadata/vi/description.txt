@@ -36,4 +36,4 @@ THÔNG TIN ĐĂNG KÝ
 Apple Music là nhãn hiệu của Apple Inc.
 
 Điều khoản sử dụng (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Chính sách bảo mật: https://www.iletai.qzz.io/policy#privacy-policy
+Chính sách bảo mật: https://www.iletai.dev/apps/lovelymusic/privacy

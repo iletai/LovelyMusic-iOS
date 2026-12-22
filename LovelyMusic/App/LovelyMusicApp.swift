@@ -34,10 +34,6 @@ struct LovelyMusicApp: App {
         config.isStoringPreviewsInMemoryCache = true
         ImagePipeline.shared = ImagePipeline(configuration: config)
 
-        // Install the UNUserNotificationCenter delegate before any DI work so a
-        // cold-start tap is delivered to APNsManager as soon as the system invokes it.
-        APNsManager.shared.configureDelegate()
-
         // `App.init` runs on the main thread per SwiftUI contract.
         _diContainer = State(initialValue: MainActor.assumeIsolated { DIContainer() })
     }

@@ -110,18 +110,6 @@ struct ContentView: View {
                 .ignoresSafeArea()
         }
         .preferredColorScheme(themeManager.preferredColorScheme)
-        .task {
-            _ = await container.apnsManager.requestPushAuthorization()
-            if let pendingRoute = container.apnsManager.consumePendingRoute() {
-                navigateToRoute(pendingRoute)
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: Notification.Name("handleDeepLinkRoute"))) { notification in
-            // Drain the pending route so the `.task` fallback doesn't navigate twice.
-            _ = container.apnsManager.consumePendingRoute()
-            guard let route = notification.userInfo?["targetRoute"] as? Route else { return }
-            navigateToRoute(route)
-        }
         .onReceive(NotificationCenter.default.publisher(for: .navigateToArtist)) { notification in
             guard let browseId = notification.userInfo?["browseId"] as? String else { return }
             navigateToRoute(.artist(browseId: browseId))

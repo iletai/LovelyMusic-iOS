@@ -3,7 +3,7 @@ LovelyMusic is a music player for Apple Music built on Apple's MusicKit framewor
 
 WHAT THE REVIEWER SEES IS WHAT USERS GET
 • There are no hidden features, no demo or review mode, and no remote configuration or feature flags. The app does not fetch any configuration that can change behavior after review.
-• The only network requests are: Apple Music (MusicKit), artwork images from Apple's CDN, synced-lyrics lookups to the public LrcLib API (song title, artist and duration only), StoreKit, and optional push-notification token registration (only if the user allows notifications).
+• The only network requests are: Apple Music (MusicKit), artwork images from Apple's CDN, synced-lyrics lookups to the public LrcLib API (song title, artist and duration only), and StoreKit. The app does not communicate with any server operated by the developer: no push notifications, no accounts, no analytics.
 • No advertising, no analytics SDKs, no tracking.
 
 APPLE MUSIC ACCESS
@@ -27,5 +27,5 @@ The app includes an audio CarPlay scene (browse recently played, favorites, play
 PRIVACY
 Playlists, favorites and history are stored on the device. No account is required.
 
-Privacy Policy: https://www.iletai.qzz.io/policy#privacy-policy
+Privacy Policy: https://www.iletai.dev/apps/lovelymusic/privacy
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

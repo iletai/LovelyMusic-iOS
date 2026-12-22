@@ -20,7 +20,6 @@ final class DIContainer {
     let lyricsRepository: LyricsRepositoryProtocol
     let favoritesRepository: FavoritesRepositoryProtocol
     let premiumRepository: PremiumRepositoryProtocol
-    let pushTokenRepository: PushTokenRepositoryProtocol
 
     // MARK: - Use Cases
     let searchMusicUseCase: SearchMusicUseCase
@@ -32,12 +31,10 @@ final class DIContainer {
     let managePlaylistUseCase: ManagePlaylistUseCase
     let manageFavoritesUseCase: ManageFavoritesUseCase
     let managePremiumUseCase: ManagePremiumUseCase
-    let registerDeviceTokenUseCase: RegisterDeviceTokenUseCase
 
     // MARK: - Managers
     let sleepTimerManager: SleepTimerManager
     let premiumManager: PremiumManager
-    let apnsManager: APNsManager
     let localizationManager: LocalizationManager
     let scrollDirectionTracker: ScrollDirectionTracker
     let playbackStatePersistence: PlaybackStatePersistence
@@ -68,8 +65,6 @@ final class DIContainer {
         self.playlistRepository = playlistRepo
         self.lyricsRepository = lyricsRepo
         self.favoritesRepository = favoritesRepo
-        let pushRepo = PushTokenRepository()
-        self.pushTokenRepository = pushRepo
 
         self.searchMusicUseCase = SearchMusicUseCase(repository: catalogRepo)
         self.browseHomeUseCase = BrowseHomeUseCase(repository: catalogRepo)
@@ -79,16 +74,6 @@ final class DIContainer {
         self.getLyricsUseCase = GetLyricsUseCase(repository: lyricsRepo)
         self.managePlaylistUseCase = ManagePlaylistUseCase(repository: playlistRepo)
         self.manageFavoritesUseCase = ManageFavoritesUseCase(repository: favoritesRepo)
-        let registerTokenUseCase = RegisterDeviceTokenUseCase(repository: pushRepo)
-        self.registerDeviceTokenUseCase = registerTokenUseCase
-
-        let apnsMgr = APNsManager.shared
-        // Delegate was already installed in `LovelyMusicApp.init` (early, so a
-        // cold-start notification tap is captured). Here we only inject the use case.
-        apnsMgr.configureDelegate()
-        apnsMgr.injectRegisterUseCase(registerTokenUseCase)
-        self.apnsManager = apnsMgr
-
         self.sleepTimerManager = SleepTimerManager()
         self.localizationManager = LocalizationManager()
         let premiumManager = PremiumManager()

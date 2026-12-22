@@ -36,7 +36,7 @@ struct AboutSettingsSection: View {
             SettingsDivider()
 
             Button {
-                if let url = URL(string: "https://www.iletai.qzz.io/policy#privacy-policy") {
+                if let url = URL(string: "https://www.iletai.dev/apps/lovelymusic/privacy") {
                     UIApplication.shared.open(url)
                 }
             } label: {
@@ -51,7 +51,7 @@ struct AboutSettingsSection: View {
             SettingsDivider()
 
             Button {
-                if let url = URL(string: "https://www.iletai.qzz.io/policy#terms-of-use") {
+                if let url = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
                     UIApplication.shared.open(url)
                 }
             } label: {

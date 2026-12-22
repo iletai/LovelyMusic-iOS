@@ -7,7 +7,7 @@ storage_mode("git")
 
 type("appstore")
 
-app_identifier(["com.lovelymusic.app", "com.lovelymusic.app.NotificationService"])
+app_identifier(["com.lovelymusic.app"])
 
 team_id(ENV["APPLE_TEAM_ID"] || "YOUR_TEAM_ID")
 

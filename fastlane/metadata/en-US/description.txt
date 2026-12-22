@@ -36,4 +36,4 @@ SUBSCRIPTION INFORMATION
 Apple Music is a trademark of Apple Inc.
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://www.iletai.qzz.io/policy#privacy-policy
+Privacy Policy: https://www.iletai.dev/apps/lovelymusic/privacy

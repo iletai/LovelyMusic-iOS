@@ -102,11 +102,9 @@ targets:
         product: NukeUI
       - framework: CarPlay.framework
         embed: false
-      - target: LovelyMusicNotificationService
     entitlements:
       path: LovelyMusic/Resources/LovelyMusic.entitlements
       properties:
-        aps-environment: $(APS_ENVIRONMENT)
         com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
         com.apple.developer.carplay-audio: true
     settings:
@@ -119,14 +117,10 @@ targets:
         MARKETING_VERSION: "1.1.0"
         CURRENT_PROJECT_VERSION: "7"
         TARGETED_DEVICE_FAMILY: "1"
-        APS_ENVIRONMENT: development
         PROVISIONING_PROFILE_SPECIFIER: $(APP_PROVISIONING_PROFILE_SPECIFIER)
       configs:
         Staging:
-          APS_ENVIRONMENT: development
           PRODUCT_NAME: "LovelyMusic (Staging)"
-        Release:
-          APS_ENVIRONMENT: production
     info:
       path: LovelyMusic/Resources/Info.plist
       properties:
@@ -179,18 +173,3 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lovelymusic.uitests
         GENERATE_INFOPLIST_FILE: YES
-
-  LovelyMusicNotificationService:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: LovelyMusicNotificationService
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lovelymusic.app.NotificationService
-        INFOPLIST_FILE: LovelyMusicNotificationService/Info.plist
-        SWIFT_VERSION: "5.9"
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: "7"
-        TARGETED_DEVICE_FAMILY: "1"
-        PROVISIONING_PROFILE_SPECIFIER: $(EXT_PROVISIONING_PROFILE_SPECIFIER)

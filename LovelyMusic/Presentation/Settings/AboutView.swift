@@ -47,7 +47,7 @@ struct AboutView: View {
                         icon: "shield.checkerboard",
                         iconColor: .blue,
                         title: "Privacy Policy",
-                        url: "https://www.iletai.qzz.io/policy#privacy-policy"
+                        url: "https://www.iletai.dev/apps/lovelymusic/privacy"
                     )
 
                     Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)
@@ -57,7 +57,7 @@ struct AboutView: View {
                         icon: "doc.text.fill",
                         iconColor: .purple,
                         title: "Terms of Use",
-                        url: "https://www.iletai.qzz.io/policy#terms-of-use"
+                        url: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
                     )
 
                     Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)

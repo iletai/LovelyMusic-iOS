@@ -274,7 +274,7 @@ struct SettingsView: View {
 
             // Horizontal legal links
             HStack(spacing: Theme.Spacing.md) {
-                if let url = URL(string: "https://www.iletai.qzz.io/policy#privacy-policy") {
+                if let url = URL(string: "https://www.iletai.dev/apps/lovelymusic/privacy") {
                     Link("Privacy Policy", destination: url)
                 }
 
@@ -282,7 +282,7 @@ struct SettingsView: View {
                     .fill(Theme.Colors.textTertiary)
                     .frame(width: 3, height: 3)
 
-                if let url = URL(string: "https://www.iletai.qzz.io/policy#terms-of-use") {
+                if let url = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
                     Link("Terms of Use", destination: url)
                 }
             }

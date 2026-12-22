@@ -394,7 +394,7 @@ struct PaywallView: View {
 
                 Link(
                     "Privacy Policy",
-                    destination: URL(string: "https://www.iletai.qzz.io/policy#privacy-policy")!
+                    destination: URL(string: "https://www.iletai.dev/apps/lovelymusic/privacy")!
                 )
                 .font(Theme.Typography.captionSecondary)
                 .foregroundStyle(Theme.Colors.textTertiary)
