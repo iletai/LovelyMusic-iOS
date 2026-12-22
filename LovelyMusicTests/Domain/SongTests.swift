@@ -63,3 +63,26 @@ final class SongTests: XCTestCase {
         XCTAssertEqual(decoded.thumbnailURL, song.thumbnailURL)
     }
 }
+
+final class SongLegacyIdentifierTests: XCTestCase {
+    private func song(_ id: String) -> Song {
+        Song(id: id, title: "T", artistName: "A", artistId: nil, albumName: nil, albumId: nil, duration: nil, thumbnailURL: nil)
+    }
+
+    func testAppleMusicCatalogIdsAreNotLegacy() {
+        XCTAssertFalse(song("1440833098").isLegacyIdentifier)
+        XCTAssertFalse(song("12345678901").isLegacyIdentifier)
+    }
+
+    func testElevenCharacterAlphanumericIdsAreLegacy() {
+        XCTAssertTrue(song("dQw4w9WgXcQ").isLegacyIdentifier)
+        XCTAssertTrue(song("a-b_c1234567".prefix(11).description).isLegacyIdentifier)
+    }
+
+    func testLinkParsesShareURL() {
+        var value = song("1")
+        XCTAssertNil(value.link)
+        value.shareURL = "https://music.apple.com/us/song/1"
+        XCTAssertEqual(value.link?.host, "music.apple.com")
+    }
+}

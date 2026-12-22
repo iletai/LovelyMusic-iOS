@@ -8,14 +8,14 @@ final class SnapshotTests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = true
         app = XCUIApplication()
-        // Real launch args only — seed onboarding + demo mode for reproducibility.
+        // Real launch args only — seed onboarding. Content comes from Apple Music, so run
+        // on a simulator or device that is signed in to an Apple Music account.
         app.launchArguments += [
             "-FASTLANE_SNAPSHOT", "YES",
             "-hasCompletedOnboarding",
             "-AppleLanguages", "(en-US)",
             "-AppleLocale", "en_US",
         ]
-        app.launchEnvironment["REVIEW_MODE"] = "1"
         app.launchEnvironment["SNAPSHOT_OUTPUT_DIR"] = ProcessInfo.processInfo.environment["SNAPSHOT_OUTPUT_DIR"] ?? "/Users/lequangtrongtai/LovelyMusic/fastlane/screenshots/en-US"
         setupSnapshot(app)
         app.launch()

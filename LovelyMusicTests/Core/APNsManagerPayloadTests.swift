@@ -30,10 +30,9 @@ final class APNsManagerPayloadTests: XCTestCase {
         XCTAssertEqual(route, Route.album(browseId: "MPREb_camel"))
     }
 
-    func testParseDownloadsRoute() {
+    func testParseRemovedDownloadsRouteReturnsNil() {
         let payload: [AnyHashable: Any] = ["route": "downloads"]
-        let route = APNsManager.parseRoute(from: payload)
-        XCTAssertEqual(route, Route.downloads)
+        XCTAssertNil(APNsManager.parseRoute(from: payload))
     }
 
     func testParseLikedSongsRoute() {

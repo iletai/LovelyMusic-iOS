@@ -10,7 +10,7 @@ final class PremiumManagerRedemptionFeedbackTests: XCTestCase {
     /// Build a manager with a short auto-clear interval so timing tests stay fast.
     private func makeManager(autoClearInterval: TimeInterval = 0.3) -> PremiumManager {
         PremiumManager(
-            featureFlagManager: nil, redemptionFeedbackAutoClearInterval: autoClearInterval)
+            redemptionFeedbackAutoClearInterval: autoClearInterval)
     }
 
     // MARK: - 1. Success path sets success feedback
