@@ -7,15 +7,10 @@ import SwiftUI
 /// layout for albums/artists/playlists so visual language matches the rest
 /// of the app.
 ///
-/// v1 scope: first page only (the items already in the section). Continuation
-/// pagination via `browseShelfContinuation` is intentionally deferred — see the
-/// TODO inside the body.
 struct HomeSectionDetailView: View {
     let section: MusicSection
 
     @Environment(PlayerViewModel.self) private var playerVM
-    @Environment(DownloadManager.self) private var downloadManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
     @State private var songForPlaylist: Song?
 
     private var songsInSection: [Song] {
@@ -33,9 +28,6 @@ struct HomeSectionDetailView: View {
                         .padding(.horizontal, Theme.Spacing.lg)
                         .staggeredAppear(index: index)
                 }
-
-                // TODO: polish-E1.x — wire `browseShelfContinuation` for infinite scroll.
-                // v1 ships with the first page (already-loaded items) only.
             }
             .padding(.vertical, Theme.Spacing.lg)
         }
@@ -66,23 +58,13 @@ struct HomeSectionDetailView: View {
             SongRowView(
                 song: song,
                 isPlaying: playerVM.currentSong?.id == song.id,
-                downloadState: featureFlags.isDownloadEnabled
-                    ? downloadManager.downloadState(for: song.id) : nil,
                 onTap: {
                     playerVM.play(song: song, fromQueue: songsInSection)
                 },
                 onPlayNext: { playerVM.playNext(song) },
                 onAddToQueue: { playerVM.addToQueue(song) },
                 onAddToPlaylist: { songForPlaylist = song },
-                onDownload: featureFlags.isDownloadEnabled
-                    ? {
-                        downloadManager.downloadSong(song)
-                    } : nil,
-                onRemoveDownload: featureFlags.isDownloadEnabled
-                    ? {
-                        downloadManager.removeDownload(songId: song.id)
-                    } : nil,
-                shareURL: song.youtubeURL,
+                shareURL: song.link,
                 shareMessage: "\u{1F3B5} \(song.title) - \(song.artistName)"
             )
 
@@ -101,7 +83,7 @@ struct HomeSectionDetailView: View {
             NavigationLink(value: Route.artist(browseId: artist.id)) {
                 cardRow(
                     title: artist.name,
-                    subtitle: artist.subscriberCount,
+                    subtitle: nil,
                     thumbnailURL: artist.thumbnailURL,
                     cornerRadius: 28
                 )
@@ -118,22 +100,6 @@ struct HomeSectionDetailView: View {
                 )
             }
             .buttonStyle(.plain)
-
-        case .audiobook(let audiobook):
-            cardRow(
-                title: audiobook.title,
-                subtitle: audiobook.authorName,
-                thumbnailURL: audiobook.thumbnailURL,
-                cornerRadius: Theme.CornerRadius.small
-            )
-
-        case .userChannel(let channel):
-            cardRow(
-                title: channel.name,
-                subtitle: nil,
-                thumbnailURL: channel.thumbnailURL,
-                cornerRadius: 28
-            )
         }
     }
 

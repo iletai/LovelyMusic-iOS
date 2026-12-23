@@ -168,13 +168,10 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
             track?.albumId)
     }
 
-    /// F6 / A4 — only enable album/artist navigation when the current song
-    /// carries a real InnerTube browse id. `MPRE…` is the canonical album
-    /// prefix; `OLAK5…` is the legacy album-as-playlist prefix that
-    /// `getAlbumUseCase` accepts.
+    /// Only enable album/artist navigation when the current song carries a catalog id.
     private func isValidAlbumBrowseId(_ id: String?) -> Bool {
         guard let id, !id.isEmpty else { return false }
-        return id.hasPrefix("MPRE") || id.hasPrefix("OLAK5")
+        return true
     }
 
     // MARK: - Tab: Now Playing
@@ -286,7 +283,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
 
     // MARK: - Tab: Search (A5 / F5)
 
-    /// Full YouTube Music catalog search via `searchMusicUseCase`. The previous
+    /// Apple Music catalog search via `searchMusicUseCase`. The previous
     /// inline comment claimed audio apps cannot use `CPSearchTemplate` \u2014 that
     /// is incorrect for iOS 14+ CarPlay (audio category supports search).
     private func makeSearchTab() -> CPSearchTemplate {
@@ -533,7 +530,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
                     return
                 }
                 let sections: [CPListSection] = result.sections.prefix(4).map { section in
-                    let sectionItems: [CPListItem] = section.items.prefix(12).compactMap { item in
+                    let sectionItems: [CPListItem] = section.items.prefix(12).compactMap { item -> CPListItem? in
                         switch item {
                         case .song(let song):
                             return self.makeSongItem(
@@ -554,20 +551,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
                                 completion()
                             }
                             return albumItem
-                        case .playlist(let playlist):
-                            let plItem = CPListItem(
-                                text: playlist.title,
-                                detailText: "\(playlist.songs.count) songs",
-                                image: UIImage(systemName: "music.note.list")
-                            )
-                            plItem.handler = { [weak self] _, completion in
-                                self?.showPlaylistDetail(playlist)
-                                completion()
-                            }
-                            return plItem
-                        case .artist:
-                            return nil
-                        case .audiobook, .userChannel:
+                        case .playlist, .artist:
                             return nil
                         }
                     }
@@ -608,8 +592,8 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
 
         Task { @MainActor in
             do {
-                let result = try await container.getAlbumUseCase.execute(browseId: album.id)
-                let songs = result.album.songs
+                let result = try await container.getAlbumUseCase.execute(id: album.id)
+                let songs = result.songs
                 if songs.isEmpty {
                     loadingTemplate.updateSections([CPListSection(items: [makeEmptyItem()])])
                     return
@@ -678,9 +662,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
     ///    until either: (a) playback starts (`isPlaying && currentTrack ==
     ///    song`), (b) `lastError` changes (failure path — surface a
     ///    `CPAlertTemplate`), or (c) an 8s safety timeout elapses (failsafe).
-    ///    The 8s ceiling matches the InnerTube fallback-chain timeout; auto-
-    ///    skip behavior in `AudioEngine` is preserved by the recovery service
-    ///    independently of this handler.
+    ///    The 8s ceiling is a failsafe so CarPlay never waits forever.
     private func handleSongTap(
         _ song: Song,
         fromQueue queue: [Song],

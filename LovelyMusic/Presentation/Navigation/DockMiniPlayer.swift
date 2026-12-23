@@ -3,7 +3,6 @@ import SwiftUI
 struct DockMiniPlayer: View {
     @Environment(PlayerViewModel.self) private var playerVM
     @Environment(PremiumManager.self) private var premiumManager
-    @State private var showSkipLimitPaywall = false
 
     var body: some View {
         if let song = playerVM.currentSong {
@@ -50,10 +49,6 @@ struct DockMiniPlayer: View {
 
                 Button {
                     playerVM.next()
-                    if playerVM.showSkipLimitPaywall {
-                        showSkipLimitPaywall = true
-                        playerVM.showSkipLimitPaywall = false
-                    }
                 } label: {
                     PulseIcon(
                         .next,
@@ -79,10 +74,6 @@ struct DockMiniPlayer: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityHint("Double tap to open full player")
             .accessibilityIdentifier("dock_mini_player")
-            .sheet(isPresented: $showSkipLimitPaywall) {
-                PaywallView()
-                    .environment(premiumManager)
-            }
             .sensoryFeedback(.impact(weight: .medium), trigger: playerVM.isPlaying)
             .sensoryFeedback(.selection, trigger: playerVM.currentSong?.id)
         }

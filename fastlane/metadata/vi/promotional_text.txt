@@ -1,1 +1,1 @@
-Trình phát offline cho nhạc CC BY 3.0 của Kevin MacLeod. Không tài khoản, không streaming — chỉ cần nhấn play.
+Trình phát nhạc đẹp mắt với lời bài hát đồng bộ, CarPlay và hẹn giờ tắt. Nghe trọn bài cần gói Apple Music; nếu chưa đăng ký bạn nghe bản xem trước 30 giây.

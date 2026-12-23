@@ -7,11 +7,6 @@ struct LibraryView: View {
     @State private var editMode: EditMode = .inactive
     @State private var selectedPlaylists: Set<String> = []
     @Environment(PlayerViewModel.self) private var playerVM
-    @Environment(DownloadManager.self) private var downloadManager
-    @Environment(PremiumManager.self) private var premiumManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
-    @AppStorage("libraryPremiumBannerDismissed") private var bannerDismissed = false
-    @State private var showPaywall = false
     @State private var libraryScrollPosition = ScrollPosition(idType: String.self)
     @State private var showBulkDeleteConfirmation = false
 
@@ -33,9 +28,6 @@ struct LibraryView: View {
                 // Inline search
                 InlineSearchBar(text: $searchText, placeholder: "Search library")
                     .padding(.horizontal, Theme.Spacing.lg)
-
-                // Premium upsell banner
-                libraryPremiumBanner
 
                 // Error state
                 if let error = viewModel.error {
@@ -154,62 +146,6 @@ struct LibraryView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("This action cannot be undone.")
-        }
-    }
-
-    // MARK: - Premium Banner
-
-    @ViewBuilder
-    private var libraryPremiumBanner: some View {
-        if featureFlags.isDownloadEnabled && !premiumManager.isPremium && !bannerDismissed {
-            Button {
-                showPaywall = true
-            } label: {
-                HStack(spacing: Theme.Spacing.md) {
-                    // Round 2 Q2: gold scoped to paywall only — use brand purple here.
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(Theme.Colors.brandGradientStart)
-
-                    Text("Unlock unlimited downloads & more")
-                        .font(Theme.Typography.caption)
-                        .fontWeight(.medium)
-                        .foregroundStyle(Theme.Colors.textPrimary)
-
-                    Spacer()
-
-                    Button {
-                        withAnimation(Theme.AnimationPresets.smooth) {
-                            bannerDismissed = true
-                        }
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(Theme.Colors.textTertiary)
-                            // Enlarge tap target to 44×44pt minimum (icon stays 10pt visually)
-                            .frame(width: 44, height: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-                .padding(.horizontal, Theme.Spacing.lg)
-                .padding(.vertical, Theme.Spacing.md)
-                .frame(maxHeight: 60)
-                .background(
-                    Theme.Colors.brandGradientStart.opacity(0.08)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: Theme.CornerRadius.medium)
-                        .stroke(Theme.Colors.brandGradientStart.opacity(0.25), lineWidth: 1)
-                )
-                .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.medium))
-            }
-            .buttonStyle(.plain)
-            .padding(.horizontal, Theme.Spacing.lg)
-            .transition(.opacity.combined(with: .move(edge: .top)))
-            .fullScreenCover(isPresented: $showPaywall) {
-                PaywallView()
-            }
         }
     }
 
@@ -416,41 +352,6 @@ struct LibraryView: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("Liked Songs, \(viewModel.favoritesCount) songs")
 
-                    // Downloads row
-                    if featureFlags.isDownloadEnabled {
-                        NavigationLink(value: Route.downloads) {
-                            HStack(spacing: Theme.Spacing.md) {
-                                ZStack {
-                                    Theme.Colors.success.opacity(0.15)
-                                    Image(systemName: "arrow.down.circle.fill")
-                                        .font(.title3)
-                                        .foregroundStyle(Theme.Colors.success)
-                                }
-                                .frame(width: 48, height: 48)
-                                .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.small))
-
-                                VStack(alignment: .leading, spacing: Theme.Spacing.xxxs) {
-                                    Text("Downloads")
-                                        .font(Theme.Typography.body)
-                                        .foregroundStyle(Theme.Colors.textPrimary)
-                                    Text("\(downloadManager.downloadCount) songs")
-                                        .font(Theme.Typography.caption)
-                                        .foregroundStyle(Theme.Colors.textSecondary)
-                                }
-
-                                Spacer()
-
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(Theme.Colors.textTertiary)
-                            }
-                            .padding(.vertical, Theme.Spacing.xxs)
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.horizontal, Theme.Spacing.lg)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityLabel("Downloads, \(downloadManager.downloadCount) songs")
-                    }
                 }
 
                 if viewModel.isLoading {

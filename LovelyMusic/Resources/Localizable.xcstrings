@@ -4,28 +4,6 @@
     "" : {
 
     },
-    "-12 dB" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "-12 dB"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "-12 dB"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "-12 dB"
-          }
-        }
-      }
-    },
     "/month" : {
       "localizations" : {
         "en" : {
@@ -93,53 +71,6 @@
         }
       }
     },
-    "%@ · %@ songs · %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@ songs · %3$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %@曲 · %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %@ bài hát · %@"
-          }
-        }
-      }
-    },
-    "%@ · %lld songs · %@" : {
-      "comment" : "Album subtitle: year · count songs · duration",
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %lld songs · %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %lld曲 · %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %lld bài hát · %@"
-          }
-        }
-      }
-    },
     "%@ by %@" : {
       "localizations" : {
         "en" : {
@@ -180,51 +111,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bộ lọc %@"
-          }
-        }
-      }
-    },
-    "%@ left" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ left"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "残り%@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Còn %@"
-          }
-        }
-      }
-    },
-    "%@ plan, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ plan, %2$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@プラン、%2$@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gói %1$@, %2$@"
           }
         }
       }
@@ -387,28 +273,6 @@
         }
       }
     },
-    "%lld left" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld left"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "残り%lld回"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Còn %lld"
-          }
-        }
-      }
-    },
     "%lld percent" : {
       "localizations" : {
         "en" : {
@@ -449,28 +313,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đã chọn %lld"
-          }
-        }
-      }
-    },
-    "%lld skips remaining" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld skips remaining"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スキップ残り%lld回"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Còn %lld lượt chuyển bài"
           }
         }
       }
@@ -542,6 +384,864 @@
         }
       }
     },
+    "30-second preview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30-second preview"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30秒プレビュー"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem trước 30 giây"
+          }
+        }
+      }
+    },
+    "A beautiful player for your Apple Music" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A beautiful player for your Apple Music"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたのApple Musicのための美しいプレーヤー"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trình phát đẹp mắt cho Apple Music của bạn"
+          }
+        }
+      }
+    },
+    "A preview isn't available for this song." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A preview isn't available for this song."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この曲にはプレビューがありません。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài hát này không có bản xem trước."
+          }
+        }
+      }
+    },
+    "All preferences (playback, audio, language, privacy) will return to defaults. Your playlists and history are not affected." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All preferences (playback, audio, language, privacy) will return to defaults. Your playlists and history are not affected."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての設定（再生、言語、プライバシー）が初期値に戻ります。プレイリストと履歴には影響しません。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi tùy chọn (phát nhạc, ngôn ngữ, quyền riêng tư) sẽ về mặc định. Danh sách phát và lịch sử không bị ảnh hưởng."
+          }
+        }
+      }
+    },
+    "Apple Media Services Terms" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Media Services Terms"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleメディアサービス利用規約"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điều khoản Dịch vụ Phương tiện của Apple"
+          }
+        }
+      }
+    },
+    "Apple Music" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music"
+          }
+        }
+      }
+    },
+    "Apple Music access is off" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music access is off"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Musicへのアクセスがオフです"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền truy cập Apple Music đang tắt"
+          }
+        }
+      }
+    },
+    "Apple Music access is restricted on this device, so LovelyMusic can't load music." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music access is restricted on this device, so LovelyMusic can't load music."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスではApple Musicへのアクセスが制限されているため、LovelyMusicは音楽を読み込めません。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền truy cập Apple Music bị hạn chế trên thiết bị này nên LovelyMusic không thể tải nhạc."
+          }
+        }
+      }
+    },
+    "Apple Music is restricted" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music is restricted"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Musicが制限されています"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music bị hạn chế"
+          }
+        }
+      }
+    },
+    "Apple Privacy Policy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Privacy Policy"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleプライバシーポリシー"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chính sách Quyền riêng tư của Apple"
+          }
+        }
+      }
+    },
+    "Cached artwork speeds up browsing and saves cellular data." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cached artwork speeds up browsing and saves cellular data."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アートワークのキャッシュにより、閲覧が速くなりモバイルデータも節約できます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ảnh bìa được lưu tạm giúp duyệt nhanh hơn và tiết kiệm dữ liệu di động."
+          }
+        }
+      }
+    },
+    "Follow along with real-time synced lyrics" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow along with real-time synced lyrics"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リアルタイムの同期歌詞で歌詞を追えます"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo dõi lời bài hát đồng bộ theo thời gian thực"
+          }
+        }
+      }
+    },
+    "Get Apple Music" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Apple Music"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Musicを入手"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng ký Apple Music"
+          }
+        }
+      }
+    },
+    "LovelyMusic plays Apple Music" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LovelyMusic plays Apple Music"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LovelyMusicでApple Musicを再生"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LovelyMusic phát nhạc từ Apple Music"
+          }
+        }
+      }
+    },
+    "Music, artwork and previews come from Apple Music through MusicKit. Playing full songs requires an Apple Music subscription. Apple Music is a trademark of Apple Inc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Music, artwork and previews come from Apple Music through MusicKit. Playing full songs requires an Apple Music subscription. Apple Music is a trademark of Apple Inc."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音楽、アートワーク、プレビューはMusicKit経由でApple Musicから提供されます。曲を最後まで再生するにはApple Musicの登録が必要です。Apple Musicは Apple Inc. の商標です。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhạc, ảnh bìa và bản xem trước đến từ Apple Music thông qua MusicKit. Phát trọn bài hát cần đăng ký Apple Music. Apple Music là nhãn hiệu của Apple Inc."
+          }
+        }
+      }
+    },
+    "Next, iOS asks for access to your Apple Music account. Full songs need an Apple Music subscription; without one you can hear 30-second previews." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next, iOS asks for access to your Apple Music account. Full songs need an Apple Music subscription; without one you can hear 30-second previews."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次にiOSがApple Musicアカウントへのアクセスを確認します。曲を最後まで聴くにはApple Musicの登録が必要です。未登録の場合は30秒のプレビューを聴けます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp theo, iOS sẽ hỏi quyền truy cập tài khoản Apple Music của bạn. Nghe trọn bài cần đăng ký Apple Music; nếu chưa đăng ký, bạn có thể nghe bản xem trước 30 giây."
+          }
+        }
+      }
+    },
+    "No Preview Available" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Preview Available"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビューがありません"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có bản xem trước"
+          }
+        }
+      }
+    },
+    "None of these songs could be played" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of these songs could be played"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらの曲は再生できませんでした"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể phát các bài hát này"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を開く"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Cài đặt"
+          }
+        }
+      }
+    },
+    "Opens the Apple Music subscription offer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Apple Music subscription offer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Musicの登録案内を開きます"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở ưu đãi đăng ký Apple Music"
+          }
+        }
+      }
+    },
+    "Paused history stops recently played songs and search terms from being saved on this device." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused history stops recently played songs and search terms from being saved on this device."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴を停止すると、最近再生した曲と検索語句はこのデバイスに保存されません。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạm dừng lịch sử sẽ ngừng lưu bài hát đã phát gần đây và từ khóa tìm kiếm trên thiết bị này."
+          }
+        }
+      }
+    },
+    "Persistent queue restores your queue across app launches. Without an Apple Music subscription, songs play as 30-second previews." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persistent queue restores your queue across app launches. Without an Apple Music subscription, songs play as 30-second previews."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「キューを保持」をオンにすると、アプリを再起動してもキューが復元されます。Apple Musicに登録していない場合、曲は30秒のプレビューで再生されます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hàng đợi bền vững khôi phục hàng đợi khi mở lại ứng dụng. Nếu chưa đăng ký Apple Music, bài hát sẽ phát bản xem trước 30 giây."
+          }
+        }
+      }
+    },
+    "Playback & Lyrics" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback & Lyrics"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生と歌詞"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phát nhạc & Lời bài hát"
+          }
+        }
+      }
+    },
+    "Playback Error" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback Error"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生エラー"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lỗi phát nhạc"
+          }
+        }
+      }
+    },
+    "Sleep timer, lyrics" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer, lyrics"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリープタイマー、歌詞"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hẹn giờ tắt, lời bài hát"
+          }
+        }
+      }
+    },
+    "Sleep timer: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリープタイマー: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hẹn giờ tắt: %@"
+          }
+        }
+      }
+    },
+    "Subscribe to Apple Music to hear the full song" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscribe to Apple Music to hear the full song"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "曲を最後まで聴くにはApple Musicに登録してください"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng ký Apple Music để nghe trọn bài hát"
+          }
+        }
+      }
+    },
+    "Subscription options are unavailable right now." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription options are unavailable right now."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在、購入オプションを利用できません。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện chưa có các gói đăng ký."
+          }
+        }
+      }
+    },
+    "Synced lyrics are provided by the community LrcLib service." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synced lyrics are provided by the community LrcLib service."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期歌詞はコミュニティサービスLrcLibから提供されています。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lời bài hát đồng bộ được cung cấp bởi dịch vụ cộng đồng LrcLib."
+          }
+        }
+      }
+    },
+    "Synced lyrics for every song" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synced lyrics for every song"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての曲に同期歌詞"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lời bài hát đồng bộ cho mọi bài"
+          }
+        }
+      }
+    },
+    "Synced lyrics scroll in real-time with playback. Lyrics come from the community LrcLib service and are a LovelyMusic Premium feature." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synced lyrics scroll in real-time with playback. Lyrics come from the community LrcLib service and are a LovelyMusic Premium feature."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期歌詞は再生に合わせてスクロールします。歌詞はコミュニティサービスLrcLibから提供され、LovelyMusicプレミアムの機能です。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lời bài hát đồng bộ cuộn theo bài đang phát. Lời được cung cấp bởi dịch vụ cộng đồng LrcLib và là tính năng của LovelyMusic Premium."
+          }
+        }
+      }
+    },
+    "This item is not available in the Apple Music catalog." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This item is not available in the Apple Music catalog."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この項目はApple Musicカタログにありません。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mục này không có trong danh mục Apple Music."
+          }
+        }
+      }
+    },
+    "This song is no longer available." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This song is no longer available."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この曲は利用できなくなりました。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài hát này không còn khả dụng."
+          }
+        }
+      }
+    },
+    "This song is not available in the Apple Music catalog" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This song is not available in the Apple Music catalog"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この曲はApple Musicカタログにありません"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài hát này không có trong danh mục Apple Music"
+          }
+        }
+      }
+    },
+    "This will remove cached images. Your playlists and history are not affected." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This will remove cached images. Your playlists and history are not affected."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャッシュされた画像を削除します。プレイリストと履歴には影響しません。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thao tác này xóa ảnh đã lưu tạm. Danh sách phát và lịch sử không bị ảnh hưởng."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại"
+          }
+        }
+      }
+    },
+    "Turn on Media & Apple Music for LovelyMusic in Settings to browse and play music." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Media & Apple Music for LovelyMusic in Settings to browse and play music."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定でLovelyMusicの「メディアとApple Music」をオンにすると、音楽の閲覧と再生ができます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy bật “Phương tiện & Apple Music” cho LovelyMusic trong Cài đặt để duyệt và phát nhạc."
+          }
+        }
+      }
+    },
+    "Unable to load music right now. Check your connection and pull to refresh." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to load music right now. Check your connection and pull to refresh."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在音楽を読み込めません。接続を確認して、下に引いて更新してください。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện không thể tải nhạc. Hãy kiểm tra kết nối và kéo xuống để làm mới."
+          }
+        }
+      }
+    },
+    "Unlock synced lyrics and support development" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock synced lyrics and support development"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期歌詞を解放して開発を支援"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở khóa lời bài hát đồng bộ và ủng hộ nhà phát triển"
+          }
+        }
+      }
+    },
     "•" : {
       "localizations" : {
         "en" : {
@@ -582,28 +1282,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "© 2025 LovelyMusic. Mọi quyền được bảo lưu."
-          }
-        }
-      }
-    },
-    "+12 dB" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+12 dB"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+12 dB"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+12 dB"
           }
         }
       }
@@ -652,182 +1330,6 @@
         }
       }
     },
-    "🇯🇵 Japan" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇯🇵 Japan"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇯🇵 日本"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇯🇵 Nhật Bản"
-          }
-        }
-      }
-    },
-    "🇯🇵 Japanese" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇯🇵 Japanese"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇯🇵 日本語"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇯🇵 Tiếng Nhật"
-          }
-        }
-      }
-    },
-    "🇰🇷 Korea" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇰🇷 Korea"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇰🇷 韓国"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇰🇷 Hàn Quốc"
-          }
-        }
-      }
-    },
-    "🇰🇷 Korean" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇰🇷 Korean"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇰🇷 韓国語"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇰🇷 Tiếng Hàn"
-          }
-        }
-      }
-    },
-    "🇺🇸 English" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇺🇸 English"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇺🇸 英語"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇺🇸 Tiếng Anh"
-          }
-        }
-      }
-    },
-    "🇺🇸 United States" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇺🇸 United States"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇺🇸 アメリカ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇺🇸 Hoa Kỳ"
-          }
-        }
-      }
-    },
-    "🇻🇳 Vietnam" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇻🇳 Vietnam"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇻🇳 ベトナム"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇻🇳 Việt Nam"
-          }
-        }
-      }
-    },
-    "🇻🇳 Vietnamese" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇻🇳 Vietnamese"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇻🇳 ベトナム語"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🇻🇳 Tiếng Việt"
-          }
-        }
-      }
-    },
     "🎵 %@ - %@" : {
       "localizations" : {
         "en" : {
@@ -868,50 +1370,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "🎵 %1$@ - %2$@ tại %3$@"
-          }
-        }
-      }
-    },
-    "🧪 Developer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🧪 Developer"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🧪 開発者"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "🧪 Nhà phát triển"
-          }
-        }
-      }
-    },
-    "0 dB" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "0 dB"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "0 dB"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "0 dB"
           }
         }
       }
@@ -1026,28 +1484,6 @@
         }
       }
     },
-    "A new version is available. Please update to continue using LovelyMusic." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A new version is available. Please update to continue using LovelyMusic."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新しいバージョンが利用可能です。LovelyMusicを引き続き使用するにはアップデートしてください。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã có phiên bản mới. Vui lòng cập nhật để tiếp tục sử dụng LovelyMusic."
-          }
-        }
-      }
-    },
     "About" : {
       "localizations" : {
         "en" : {
@@ -1066,75 +1502,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giới thiệu"
-          }
-        }
-      }
-    },
-    "Access playlists & recommendations" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Access playlists & recommendations"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プレイリストとおすすめにアクセス"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Truy cập danh sách phát & đề xuất"
-          }
-        }
-      }
-    },
-    "Ad-Free Experience" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ad-Free Experience"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告なし体験"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không quảng cáo"
-          }
-        }
-      }
-    },
-    "Ad-free listening" : {
-      "comment" : "Premium feature chip in settings",
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ad-free listening"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告なしで聴く"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nghe không quảng cáo"
           }
         }
       }
@@ -1205,50 +1572,6 @@
         }
       }
     },
-    "Adjust sound to your preference" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adjust sound to your preference"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "お好みに合わせてサウンドを調整"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Điều chỉnh âm thanh theo sở thích"
-          }
-        }
-      }
-    },
-    "Advanced" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Advanced"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高度な設定"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nâng cao"
-          }
-        }
-      }
-    },
     "Album: %@" : {
       "localizations" : {
         "en" : {
@@ -1315,28 +1638,6 @@
         }
       }
     },
-    "All bundled music is composed by Kevin MacLeod and used under the Creative Commons Attribution 3.0 Unported license (CC BY 3.0)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All bundled music is composed by Kevin MacLeod and used under the Creative Commons Attribution 3.0 Unported license (CC BY 3.0)."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "バンドルされているすべての音楽はKevin MacLeodによって作曲され、Creative Commons Attribution 3.0 Unportedライセンス（CC BY 3.0）の下で使用されています。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tất cả nhạc đi kèm được sáng tác bởi Kevin MacLeod và được sử dụng theo giấy phép Creative Commons Attribution 3.0 Unported (CC BY 3.0)."
-          }
-        }
-      }
-    },
     "All features unlocked" : {
       "localizations" : {
         "en" : {
@@ -1355,72 +1656,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tất cả tính năng đã mở khóa"
-          }
-        }
-      }
-    },
-    "All preferences (playback, audio, language, privacy) will return to defaults. Your playlists, history, downloads, and account are not affected." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All preferences (playback, audio, language, privacy) will return to defaults. Your playlists, history, downloads, and account are not affected."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "すべての設定（再生、オーディオ、言語、プライバシー）がデフォルトに戻ります。プレイリスト、履歴、ダウンロード、アカウントには影響しません。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tất cả tùy chọn (phát lại, âm thanh, ngôn ngữ, quyền riêng tư) sẽ trở về mặc định. Danh sách phát, lịch sử, bản tải xuống và tài khoản của bạn không bị ảnh hưởng."
-          }
-        }
-      }
-    },
-    "All results for this search are currently unavailable in your region" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All results for this search are currently unavailable in your region"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この検索のすべての結果は、現在お住まいの地域では利用できません"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tất cả kết quả cho tìm kiếm này hiện không khả dụng tại khu vực của bạn"
-          }
-        }
-      }
-    },
-    "Almost at your download limit" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Almost at your download limit"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード上限に近づいています"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sắp đạt giới hạn tải xuống"
           }
         }
       }
@@ -1469,28 +1704,6 @@
         }
       }
     },
-    "App Language controls the UI. Content Region & Language control music recommendations and search results." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App Language controls the UI. Content Region & Language control music recommendations and search results."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリの言語はUIを制御します。コンテンツの地域と言語は音楽のおすすめと検索結果を制御します。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ngôn ngữ ứng dụng điều khiển giao diện. Khu vực & Ngôn ngữ nội dung điều khiển đề xuất âm nhạc và kết quả tìm kiếm."
-          }
-        }
-      }
-    },
     "Appearance" : {
       "localizations" : {
         "en" : {
@@ -1531,51 +1744,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mã khuyến mại hoặc thẻ quà tặng Apple"
-          }
-        }
-      }
-    },
-    "Are you sure? This cannot be undone." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Are you sure? This cannot be undone."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "よろしいですか？この操作は元に戻せません。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn có chắc không? Thao tác này không thể hoàn tác."
-          }
-        }
-      }
-    },
-    "Artist (A-Z)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Artist (A-Z)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アーティスト (A-Z)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nghệ sĩ (A-Z)"
           }
         }
       }
@@ -1646,78 +1814,6 @@
         }
       }
     },
-    "Audio caching speeds up song loading and saves cellular data on repeated plays." : {
-
-    },
-    "Audio Quality" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Audio Quality"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音質"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chất lượng âm thanh"
-          }
-        }
-      }
-    },
-    "Audio quality controls streaming bitrate and data usage. Normalization maintains consistent volume between songs." : {
-
-    },
-    "Audiobook: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Audiobook: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オーディオブック: %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sách nói: %@"
-          }
-        }
-      }
-    },
-    "Auto (Highest)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auto (Highest)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自動（最高品質）"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự động (Cao nhất)"
-          }
-        }
-      }
-    },
     "Auto-Show Lyrics" : {
       "localizations" : {
         "en" : {
@@ -1736,72 +1832,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tự động hiện lời bài hát"
-          }
-        }
-      }
-    },
-    "Auto-Skip on Error" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auto-Skip on Error"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "エラー時に自動スキップ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự động bỏ qua khi lỗi"
-          }
-        }
-      }
-    },
-    "Autoplay" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoplay"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自動再生"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự động phát"
-          }
-        }
-      }
-    },
-    "Autoplay Related Songs" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoplay Related Songs"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "関連曲の自動再生"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự động phát bài hát liên quan"
           }
         }
       }
@@ -1874,52 +1904,6 @@
         }
       }
     },
-    "Billed monthly, cancel anytime" : {
-      "comment" : "Demo product card description for monthly plan",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Billed monthly, cancel anytime"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月払い、いつでもキャンセル可能"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thanh toán hàng tháng, hủy bất cứ lúc nào"
-          }
-        }
-      }
-    },
-    "Billed yearly, save 50%" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Billed yearly, save 50%"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "年額請求、5割引"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thanh toán hàng năm, tiết kiệm 50%"
-          }
-        }
-      }
-    },
     "Browse" : {
       "localizations" : {
         "en" : {
@@ -1960,28 +1944,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Khám phá %@"
-          }
-        }
-      }
-    },
-    "Browse Music" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browse Music"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音楽を探す"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khám phá âm nhạc"
           }
         }
       }
@@ -2115,28 +2077,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không thể phát bài hát này"
-          }
-        }
-      }
-    },
-    "Channel: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Channel: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "チャンネル: %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kênh: %@"
           }
         }
       }
@@ -2472,72 +2412,6 @@
         }
       }
     },
-    "Composer — incompetech.com" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Composer — incompetech.com"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "作曲者 — incompetech.com"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nhà soạn nhạc — incompetech.com"
-          }
-        }
-      }
-    },
-    "Configuration Updated" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configuration Updated"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定が更新されました"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã cập nhật cấu hình"
-          }
-        }
-      }
-    },
-    "Connection limited — recommendations may be reduced." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection limited — recommendations may be reduced."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "接続が制限されています。おすすめの表示が少なくなる場合があります。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kết nối bị giới hạn — các đề xuất có thể bị giảm bớt."
-          }
-        }
-      }
-    },
     "Contact Developer" : {
       "localizations" : {
         "en" : {
@@ -2604,28 +2478,6 @@
         }
       }
     },
-    "Content Language" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content Language"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "コンテンツの言語"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ngôn ngữ nội dung"
-          }
-        }
-      }
-    },
     "Continue" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2667,28 +2519,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tiếp tục nghe"
-          }
-        }
-      }
-    },
-    "Couldn't load more results" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't load more results"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "これ以上の結果を読み込めませんでした"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không thể tải thêm kết quả"
           }
         }
       }
@@ -2780,31 +2610,6 @@
           }
         }
       }
-    },
-    "Crossfade" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crossfade"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "クロスフェード"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chuyển bài mượt mà"
-          }
-        }
-      }
-    },
-    "Crossfade smoothly blends audio between songs. Autoplay continuously queues similar tracks when the current queue finishes." : {
-
     },
     "Current" : {
       "localizations" : {
@@ -3009,9 +2814,6 @@
           }
         }
       }
-    },
-    "Discover and stream millions of songs for free" : {
-
     },
     "Discover Music" : {
       "localizations" : {
@@ -3300,228 +3102,6 @@
         }
       }
     },
-    "Download" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải xuống"
-          }
-        }
-      }
-    },
-    "Download (%lld/%lld left)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download (%1$lld/%2$lld left)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード（残り%lld/%lld）"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải xuống (còn %lld/%lld)"
-          }
-        }
-      }
-    },
-    "Download (Limit Reached)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download (Limit Reached)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード（上限に達しました）"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải xuống (Đã đạt giới hạn)"
-          }
-        }
-      }
-    },
-    "Download limit reached" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download limit reached"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード上限に達しました"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã đạt giới hạn tải xuống"
-          }
-        }
-      }
-    },
-    "Download songs and listen offline anywhere" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download songs and listen offline anywhere"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "曲をダウンロードしてどこでもオフラインで聴けます"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải bài hát và nghe ngoại tuyến ở bất cứ đâu"
-          }
-        }
-      }
-    },
-    "Download songs for offline listening" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download songs for offline listening"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オフライン再生用に曲をダウンロード"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải bài hát để nghe ngoại tuyến"
-          }
-        }
-      }
-    },
-    "Download songs to listen offline" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download songs to listen offline"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "曲をダウンロードしてオフラインで聴こう"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải bài hát để nghe ngoại tuyến"
-          }
-        }
-      }
-    },
-    "Downloads" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải xuống"
-          }
-        }
-      }
-    },
-    "Downloads, %lld songs" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloads, %lld songs"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード、%lld曲"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải xuống, %lld bài hát"
-          }
-        }
-      }
-    },
-    "Drag to reorder in queue" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag to reorder in queue"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ドラッグしてキューの順番を変更"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kéo để sắp xếp lại danh sách chờ"
-          }
-        }
-      }
-    },
     "Duration" : {
       "localizations" : {
         "en" : {
@@ -3569,9 +3149,6 @@
         }
       }
     },
-    "Editor's Picks" : {
-
-    },
     "End of Track" : {
       "localizations" : {
         "en" : {
@@ -3594,29 +3171,6 @@
         }
       }
     },
-    "Enjoy uninterrupted music without any ads" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enjoy uninterrupted music without any ads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告なしで音楽を中断なく楽しめます"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thưởng thức nhạc không bị gián đoạn bởi quảng cáo"
-          }
-        }
-      }
-    },
     "Equalizer" : {
       "localizations" : {
         "en" : {
@@ -3635,72 +3189,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bộ chỉnh âm"
-          }
-        }
-      }
-    },
-    "Equalizer, lyrics, high quality audio & more" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Equalizer, lyrics, high quality audio & more"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "イコライザー、歌詞、高音質オーディオなど"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bộ chỉnh âm, lời bài hát, âm thanh chất lượng cao và hơn thế nữa"
-          }
-        }
-      }
-    },
-    "Exit full screen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exit full screen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フルスクリーンを終了"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thoát toàn màn hình"
-          }
-        }
-      }
-    },
-    "Expand video to full screen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expand video to full screen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動画を全画面表示に拡大"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở rộng video toàn màn hình"
           }
         }
       }
@@ -3750,28 +3238,6 @@
         }
       }
     },
-    "Failed to load more" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to load more"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "さらに読み込むのに失敗しました"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không thể tải thêm"
-          }
-        }
-      }
-    },
     "Failed to load products: %@" : {
       "localizations" : {
         "en" : {
@@ -3812,72 +3278,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yêu thích"
-          }
-        }
-      }
-    },
-    "Fill screen with video" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fill screen with video"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "画面いっぱいに動画を表示"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lấp đầy màn hình với video"
-          }
-        }
-      }
-    },
-    "Fine-tune your sound with custom equalizer presets" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fine-tune your sound with custom equalizer presets"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カスタムイコライザープリセットでサウンドを調整"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tinh chỉnh âm thanh với các thiết lập bộ chỉnh âm"
-          }
-        }
-      }
-    },
-    "Fit video to screen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fit video to screen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動画を画面に合わせる"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vừa vặn màn hình với video"
           }
         }
       }
@@ -3967,51 +3367,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dành cho bạn"
-          }
-        }
-      }
-    },
-    "Free music streaming powered by YouTube Music" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free music streaming powered by YouTube Music"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YouTube Musicによる無料音楽ストリーミング"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phát nhạc trực tuyến miễn phí được hỗ trợ bởi YouTube Music"
-          }
-        }
-      }
-    },
-    "FREQUENCY BANDS" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FREQUENCY BANDS"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "周波数帯域"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DẢI TẦN SỐ"
           }
         }
       }
@@ -4214,51 +3569,6 @@
         }
       }
     },
-    "Google Privacy Policy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google Privacy Policy"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Googleプライバシーポリシー"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chính sách quyền riêng tư của Google"
-          }
-        }
-      }
-    },
-    "Have a promo or gift code?" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Have a promo or gift code?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プロモコードまたはギフトコードをお持ちですか？"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn có mã khuyến mãi hoặc mã quà tặng?"
-          }
-        }
-      }
-    },
     "Hidden" : {
       "localizations" : {
         "en" : {
@@ -4350,50 +3660,6 @@
     "Hides tracks containing explicit lyrics or mature themes from search and browse." : {
 
     },
-    "High" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "High"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cao"
-          }
-        }
-      }
-    },
-    "High Quality Audio" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "High Quality Audio"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高音質"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Âm thanh chất lượng cao"
-          }
-        }
-      }
-    },
     "History" : {
       "localizations" : {
         "en" : {
@@ -4438,52 +3704,6 @@
         }
       }
     },
-    "HQ audio" : {
-      "comment" : "Premium feature chip in settings",
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HQ audio"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高音質"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Âm thanh HQ"
-          }
-        }
-      }
-    },
-    "HQ audio, lyrics, equalizer & more" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HQ audio, lyrics, equalizer & more"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高音質、歌詞、イコライザーなど"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Âm thanh chất lượng cao, lời bài hát, bộ chỉnh âm & hơn thế nữa"
-          }
-        }
-      }
-    },
     "Jazz" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -4503,28 +3723,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jazz"
-          }
-        }
-      }
-    },
-    "Kevin MacLeod — incompetech.com" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kevin MacLeod — incompetech.com"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kevin MacLeod — incompetech.com"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kevin MacLeod — incompetech.com"
           }
         }
       }
@@ -4596,28 +3794,6 @@
         }
       }
     },
-    "Later" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Later"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "後で"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Để sau"
-          }
-        }
-      }
-    },
     "Library" : {
       "localizations" : {
         "en" : {
@@ -4636,28 +3812,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thư viện"
-          }
-        }
-      }
-    },
-    "License — CC BY 3.0" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "License — CC BY 3.0"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライセンス — CC BY 3.0"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giấy phép — CC BY 3.0"
           }
         }
       }
@@ -4751,28 +3905,6 @@
         }
       }
     },
-    "Listen in the highest audio quality available" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listen in the highest audio quality available"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最高の音質で音楽を楽しめます"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nghe nhạc với chất lượng âm thanh cao nhất"
-          }
-        }
-      }
-    },
     "Live" : {
       "localizations" : {
         "en" : {
@@ -4813,28 +3945,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang tải luồng âm thanh"
-          }
-        }
-      }
-    },
-    "Loading more results" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading more results"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "結果をさらに読み込み中"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang tải thêm kết quả"
           }
         }
       }
@@ -4901,28 +4011,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LovelyMusic Premium"
-          }
-        }
-      }
-    },
-    "Low" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Low"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "低"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thấp"
           }
         }
       }
@@ -5082,51 +4170,6 @@
         }
       }
     },
-    "Monthly" : {
-      "comment" : "Product name for monthly subscription",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monthly"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月額"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hàng tháng"
-          }
-        }
-      }
-    },
-    "Moods & Genres" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moods & Genres"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ムード＆ジャンル"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tâm trạng & Thể loại"
-          }
-        }
-      }
-    },
     "More options" : {
       "localizations" : {
         "en" : {
@@ -5145,72 +4188,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tùy chọn khác"
-          }
-        }
-      }
-    },
-    "Music Account" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Music Account"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音楽アカウント"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tài khoản âm nhạc"
-          }
-        }
-      }
-    },
-    "Music Credits" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Music Credits"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音楽クレジット"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thông tin tác quyền âm nhạc"
-          }
-        }
-      }
-    },
-    "Network error. Check your connection and try again." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Network error. Check your connection and try again."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ネットワークエラー。接続を確認してもう一度お試しください。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lỗi mạng. Kiểm tra kết nối và thử lại."
           }
         }
       }
@@ -5343,51 +4320,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không tìm thấy gói đăng ký nào để khôi phục."
-          }
-        }
-      }
-    },
-    "No Downloads" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードなし"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa có bài tải xuống"
-          }
-        }
-      }
-    },
-    "No Downloads Yet" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Downloads Yet"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードした曲はありません"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa có bản tải xuống nào"
           }
         }
       }
@@ -5542,74 +4474,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không có kết quả cho '%@'"
-          }
-        }
-      }
-    },
-    "No results found" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No results found"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "結果が見つかりません"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không tìm thấy kết quả"
-          }
-        }
-      }
-    },
-    "Normalization" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normalization"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音量の正規化"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chuẩn hóa âm lượng"
-          }
-        }
-      }
-    },
-    "Not Now" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not Now"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "後で"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không phải bây giờ"
           }
         }
       }
@@ -5770,52 +4634,6 @@
         }
       }
     },
-    "Offline downloads" : {
-      "comment" : "Premium feature chip in settings",
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offline downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オフライン再生"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tải xuống offline"
-          }
-        }
-      }
-    },
-    "Offline Playback" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offline Playback"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オフライン再生"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nghe ngoại tuyến"
-          }
-        }
-      }
-    },
     "OK" : {
       "localizations" : {
         "en" : {
@@ -5948,32 +4766,6 @@
         }
       }
     },
-    "Paused history prevents played tracks and search terms from influencing your recommendations." : {
-
-    },
-    "Pay once, enjoy forever" : {
-      "comment" : "Demo product card description for lifetime plan",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pay once, enjoy forever"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一度払って永久利用"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thanh toán một lần, sử dụng mãi mãi"
-          }
-        }
-      }
-    },
     "Persistent Queue" : {
       "localizations" : {
         "en" : {
@@ -5995,9 +4787,6 @@
           }
         }
       }
-    },
-    "Persistent queue restores your playlist state across app launches. Auto-skip advances past unplayable network tracks." : {
-
     },
     "Pick a song from Browse or For You" : {
       "localizations" : {
@@ -6131,28 +4920,6 @@
         }
       }
     },
-    "Play all downloads" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play all downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードした曲をすべて再生"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phát tất cả bản tải xuống"
-          }
-        }
-      }
-    },
     "Play Next" : {
       "localizations" : {
         "en" : {
@@ -6197,28 +4964,6 @@
         }
       }
     },
-    "Playback & Audio" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Playback & Audio"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再生とオーディオ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phát lại & Âm thanh"
-          }
-        }
-      }
-    },
     "Playback failed" : {
       "localizations" : {
         "en" : {
@@ -6237,29 +4982,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phát lại thất bại"
-          }
-        }
-      }
-    },
-    "Playback Paused" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Playback Paused"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再生を一時停止しました"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã tạm dừng phát lại"
           }
         }
       }
@@ -6396,72 +5118,6 @@
         }
       }
     },
-    "Please relaunch the app to apply the latest configuration." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Please relaunch the app to apply the latest configuration."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最新の設定を適用するには、アプリを再起動してください。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vui lòng khởi động lại ứng dụng để áp dụng cấu hình mới nhất."
-          }
-        }
-      }
-    },
-    "Please update via the App Store." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Please update via the App Store."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App Storeからアップデートしてください。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vui lòng cập nhật qua App Store."
-          }
-        }
-      }
-    },
-    "Podcasts" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podcasts"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ポッドキャスト"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podcast"
-          }
-        }
-      }
-    },
     "Pop" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6591,118 +5247,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Premium đang hoạt động"
-          }
-        }
-      }
-    },
-    "Premium Experience" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium Experience"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プレミアム体験"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trải nghiệm Premium"
-          }
-        }
-      }
-    },
-    "Premium Feature" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium Feature"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プレミアム機能"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tính năng Premium"
-          }
-        }
-      }
-    },
-    "Premium Override" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium Override"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プレミアム上書き"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ghi đè Premium"
-          }
-        }
-      }
-    },
-    "Prepare this song for playback?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prepare this song for playback?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この曲を再生準備しますか？"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chuẩn bị bài hát này để phát?"
-          }
-        }
-      }
-    },
-    "PRESETS" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PRESETS"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プリセット"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CÀI ĐẶT SẴN"
           }
         }
       }
@@ -6975,28 +5519,6 @@
         }
       }
     },
-    "Recently added" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recently added"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最近追加した順"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã thêm gần đây"
-          }
-        }
-      }
-    },
     "Recently Played" : {
       "localizations" : {
         "en" : {
@@ -7195,50 +5717,6 @@
         }
       }
     },
-    "Remove %lld Downloads" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove %lld Downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld件のダウンロードを削除"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa %lld bản tải xuống"
-          }
-        }
-      }
-    },
-    "Remove %lld downloads?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove %lld downloads?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld件のダウンロードを削除しますか？"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa %lld bản tải xuống?"
-          }
-        }
-      }
-    },
     "Remove %lld Songs" : {
       "localizations" : {
         "en" : {
@@ -7301,116 +5779,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xóa %lld bài hát khỏi danh sách phát?"
-          }
-        }
-      }
-    },
-    "Remove All" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove All"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "すべて削除"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa tất cả"
-          }
-        }
-      }
-    },
-    "Remove All Downloads" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove All Downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "すべてのダウンロードを削除"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa tất cả bài đã tải"
-          }
-        }
-      }
-    },
-    "Remove all downloads?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove all downloads?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "すべてのダウンロードを削除しますか？"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa tất cả bản tải xuống?"
-          }
-        }
-      }
-    },
-    "Remove Download" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Download"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードを削除"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa bài đã tải"
-          }
-        }
-      }
-    },
-    "Remove Downloads" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードを削除"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa bài đã tải"
           }
         }
       }
@@ -7548,28 +5916,6 @@
         }
       }
     },
-    "Required" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Required"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "必須"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt buộc"
-          }
-        }
-      }
-    },
     "Reset" : {
       "localizations" : {
         "en" : {
@@ -7636,28 +5982,6 @@
         }
       }
     },
-    "Reset to Flat" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset to Flat"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フラットにリセット"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đặt lại về phẳng"
-          }
-        }
-      }
-    },
     "Restore Purchases" : {
       "localizations" : {
         "en" : {
@@ -7698,28 +6022,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thử lại"
-          }
-        }
-      }
-    },
-    "Retry loading more results" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry loading more results"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "さらに読み込みを再試行"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thử tải lại kết quả"
           }
         }
       }
@@ -7765,28 +6067,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TIẾT KIỆM 50%"
-          }
-        }
-      }
-    },
-    "Save 50% compared to monthly" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save 50% compared to monthly"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月額と比べて50%お得"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiết kiệm 50% so với gói tháng"
           }
         }
       }
@@ -7923,29 +6203,6 @@
         }
       }
     },
-    "Search liked songs..." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search liked songs..."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "お気に入りの曲を検索..."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tìm bài hát yêu thích..."
-          }
-        }
-      }
-    },
     "Search millions of songs, albums, and artists" : {
       "localizations" : {
         "en" : {
@@ -8030,51 +6287,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tìm bài hát, nghệ sĩ, album…"
-          }
-        }
-      }
-    },
-    "Search songs..." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search songs..."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "曲を検索..."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tìm bài hát..."
-          }
-        }
-      }
-    },
-    "Search trending: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search trending: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "急上昇トレンドを検索: %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tìm xu hướng: %@"
           }
         }
       }
@@ -8258,50 +6470,6 @@
         }
       }
     },
-    "Share at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share at %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@の位置で共有"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chia sẻ tại %@"
-          }
-        }
-      }
-    },
-    "Share from Start" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share from Start"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最初から共有"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chia sẻ từ đầu"
-          }
-        }
-      }
-    },
     "Show Less" : {
       "localizations" : {
         "en" : {
@@ -8456,185 +6624,6 @@
         }
       }
     },
-    "Shuffle downloads" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shuffle downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードした曲をシャッフル"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trộn các bản tải xuống"
-          }
-        }
-      }
-    },
-    "Sign in" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サインイン"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đăng nhập"
-          }
-        }
-      }
-    },
-    "Sign in required" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in required"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サインインが必要です"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yêu cầu đăng nhập"
-          }
-        }
-      }
-    },
-    "Sign in to YouTube" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in to YouTube"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YouTubeにサインイン"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đăng nhập YouTube"
-          }
-        }
-      }
-    },
-    "Sign in to YouTube is required to play this track." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in to YouTube is required to play this track."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このトラックを再生するにはYouTubeへのサインインが必要です。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yêu cầu đăng nhập YouTube để phát bài hát này."
-          }
-        }
-      }
-    },
-    "Sign Out" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign Out"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ログアウト"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đăng xuất"
-          }
-        }
-      }
-    },
-    "Sign Out?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign Out?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サインアウトしますか？"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đăng xuất?"
-          }
-        }
-      }
-    },
-    "Signed in" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signed in"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ログイン中"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã đăng nhập"
-          }
-        }
-      }
-    },
     "Single: %@" : {
       "localizations" : {
         "en" : {
@@ -8701,94 +6690,6 @@
         }
       }
     },
-    "Skip as many songs as you want, anytime" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip as many songs as you want, anytime"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いつでも好きなだけ曲をスキップできます"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bỏ qua bao nhiêu bài tùy thích, bất cứ lúc nào"
-          }
-        }
-      }
-    },
-    "Skip back 10 seconds" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip back 10 seconds"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10秒戻る"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lùi lại 10 giây"
-          }
-        }
-      }
-    },
-    "Skip forward 10 seconds" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip forward 10 seconds"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10秒進む"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tua tới 10 giây"
-          }
-        }
-      }
-    },
-    "Skip Silence" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip Silence"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無音スキップ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bỏ qua khoảng lặng"
-          }
-        }
-      }
-    },
     "Sleep Timer" : {
       "localizations" : {
         "en" : {
@@ -8829,28 +6730,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nhỏ"
-          }
-        }
-      }
-    },
-    "Something went wrong. Tap retry to try again." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Something went wrong. Tap retry to try again."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "エラーが発生しました。リトライをタップしてもう一度お試しください。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã xảy ra lỗi. Nhấn thử lại để thử lần nữa."
           }
         }
       }
@@ -8899,95 +6778,6 @@
         }
       }
     },
-    "Sort" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sort"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "並び替え"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sắp xếp"
-          }
-        }
-      }
-    },
-    "Sort downloads. Current: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sort downloads. Current: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードを並び替え。現在: %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sắp xếp tải xuống. Hiện tại: %@"
-          }
-        }
-      }
-    },
-    "Source — archive.org/details/Incompetech" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source — archive.org/details/Incompetech"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ソース — archive.org/details/Incompetech"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nguồn — archive.org/details/Incompetech"
-          }
-        }
-      }
-    },
-    "Start listening to build your library" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start listening to build your library"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音楽を聴いてライブラリを作りましょう"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu nghe nhạc để xây dựng thư viện"
-          }
-        }
-      }
-    },
     "Start listening to see your history here" : {
       "localizations" : {
         "en" : {
@@ -9006,29 +6796,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bắt đầu nghe nhạc để xem lịch sử tại đây"
-          }
-        }
-      }
-    },
-    "Still loading…" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Still loading…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "読み込み中…"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang tải…"
           }
         }
       }
@@ -9145,72 +6912,6 @@
         }
       }
     },
-    "Switch to audio" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch to audio"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オーディオに切り替え"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chuyển sang âm thanh"
-          }
-        }
-      }
-    },
-    "Switch to Audio" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch to Audio"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オーディオに切り替え"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chuyển sang Âm thanh"
-          }
-        }
-      }
-    },
-    "Switch to video" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch to video"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動画に切り替え"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chuyển sang video"
-          }
-        }
-      }
-    },
     "Synced Lyrics" : {
       "localizations" : {
         "en" : {
@@ -9232,9 +6933,6 @@
           }
         }
       }
-    },
-    "Synced lyrics scroll in real-time with playback. Translation displays side-by-side lyrics when available." : {
-
     },
     "System" : {
       "localizations" : {
@@ -9413,117 +7111,6 @@
         }
       }
     },
-    "This app uses YouTube API Services. All video and music content is provided by YouTube. By using this app, you agree to be bound by the Google Privacy Policy." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This app uses YouTube API Services. All video and music content is provided by YouTube. By using this app, you agree to be bound by the Google Privacy Policy."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このアプリはYouTube APIサービスを使用しています。すべての動画および音楽コンテンツはYouTubeによって提供されています。このアプリを使用することにより、Googleプライバシーポリシーに同意したものとみなされます。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ứng dụng này sử dụng Dịch vụ YouTube API. Tất cả nội dung video và âm nhạc do YouTube cung cấp. Bằng việc sử dụng ứng dụng này, bạn đồng ý tuân thủ Chính sách quyền riêng tư của Google."
-          }
-        }
-      }
-    },
-    "This content requires signing in with a YouTube account. Would you like to sign in now?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This content requires signing in with a YouTube account. Would you like to sign in now?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このコンテンツを再生するにはYouTubeアカウントでのサインインが必要です。今すぐサインインしますか？"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nội dung này yêu cầu đăng nhập tài khoản YouTube. Bạn có muốn đăng nhập ngay bây giờ không?"
-          }
-        }
-      }
-    },
-    "This song is unavailable in your region." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This song is unavailable in your region."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この曲はお住まいの地域ではご利用いただけません。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bài hát này không khả dụng tại khu vực của bạn."
-          }
-        }
-      }
-    },
-    "This track doesn't have a video stream" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This track doesn't have a video stream"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このトラックにはビデオフローがありません"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bài hát này không có luồng video"
-          }
-        }
-      }
-    },
-    "This will remove all downloaded songs from your device. You can re-download them later." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This will remove all downloaded songs from your device. You can re-download them later."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロード済みの曲がすべてデバイスから削除されます。後で再ダウンロードできます。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thao tác này sẽ xóa tất cả bài hát đã tải về khỏi thiết bị. Bạn có thể tải lại sau."
-          }
-        }
-      }
-    },
     "This will remove all your recently played songs. This action cannot be undone." : {
       "localizations" : {
         "en" : {
@@ -9568,50 +7155,6 @@
         }
       }
     },
-    "This will remove cached images and downloaded audio. Your playlists and history are not affected." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This will remove cached images and downloaded audio. Your playlists and history are not affected."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キャッシュされた画像とダウンロードした音声が削除されます。プレイリストと履歴には影響しません。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thao tác này sẽ xóa hình ảnh trong bộ nhớ đệm và âm thanh đã tải xuống. Danh sách phát và lịch sử của bạn không bị ảnh hưởng."
-          }
-        }
-      }
-    },
-    "This will remove the selected songs from your device. You can re-download them later." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This will remove the selected songs from your device. You can re-download them later."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選択した曲がデバイスから削除されます。後で再ダウンロードできます。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thao tác này sẽ xóa các bài hát đã chọn khỏi thiết bị. Bạn có thể tải lại sau."
-          }
-        }
-      }
-    },
     "Timer: %@" : {
       "localizations" : {
         "en" : {
@@ -9630,28 +7173,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hẹn giờ: %@"
-          }
-        }
-      }
-    },
-    "Title (A-Z)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Title (A-Z)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "タイトル (A-Z)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiêu đề (A-Z)"
           }
         }
       }
@@ -9723,28 +7244,6 @@
         }
       }
     },
-    "Trending" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trending"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "トレンド"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thịnh hành"
-          }
-        }
-      }
-    },
     "Try a different search term" : {
       "localizations" : {
         "en" : {
@@ -9789,29 +7288,6 @@
         }
       }
     },
-    "Try different keywords or check your spelling" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try different keywords or check your spelling"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "別のキーワードを試すか、スペルを確認してください"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thử từ khóa khác hoặc kiểm tra chính tả"
-          }
-        }
-      }
-    },
     "Try removing the filter or search for something else" : {
       "localizations" : {
         "en" : {
@@ -9830,97 +7306,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hãy thử xóa bộ lọc hoặc tìm kiếm nội dung khác"
-          }
-        }
-      }
-    },
-    "Unable to load this song. The stream may be unavailable." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to load this song. The stream may be unavailable."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この曲を読み込めません。ストリームが利用できない可能性があります。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không thể tải bài hát này. Luồng phát có thể không khả dụng."
-          }
-        }
-      }
-    },
-    "Unlimited skips" : {
-      "comment" : "Premium feature chip in settings",
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlimited skips"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無制限スキップ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bỏ qua không giới hạn"
-          }
-        }
-      }
-    },
-    "Unlimited Skips" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlimited Skips"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スキップ無制限"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bỏ qua không giới hạn"
-          }
-        }
-      }
-    },
-    "Unlock Premium" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Premium"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プレミアムを解放"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khóa Premium"
           }
         }
       }
@@ -9947,73 +7332,6 @@
         }
       }
     },
-    "Unlock the full experience" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock the full experience"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フル機能を解放"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khóa trải nghiệm đầy đủ"
-          }
-        }
-      }
-    },
-    "Unlock the full music experience" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock the full music experience"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音楽のフル体験を解放"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khóa trải nghiệm âm nhạc đầy đủ"
-          }
-        }
-      }
-    },
-    "Unlock unlimited downloads & more" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock unlimited downloads & more"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無制限ダウンロードなどを解放"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khóa tải xuống không giới hạn & nhiều hơn"
-          }
-        }
-      }
-    },
     "Up Next" : {
       "localizations" : {
         "en" : {
@@ -10032,72 +7350,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tiếp theo"
-          }
-        }
-      }
-    },
-    "Update Available" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update Available"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アップデートがあります"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Có bản cập nhật"
-          }
-        }
-      }
-    },
-    "Update Now" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update Now"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今すぐアップデート"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cập nhật ngay"
-          }
-        }
-      }
-    },
-    "Update Required" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update Required"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アップデートが必要です"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yêu cầu cập nhật"
           }
         }
       }
@@ -10168,29 +7420,6 @@
         }
       }
     },
-    "Upgrade for unlimited skips" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upgrade for unlimited skips"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無制限スキップにアップグレード"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nâng cấp để chuyển bài không giới hạn"
-          }
-        }
-      }
-    },
     "Upgrade to Premium" : {
       "localizations" : {
         "en" : {
@@ -10209,28 +7438,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nâng cấp lên Premium"
-          }
-        }
-      }
-    },
-    "Upgrade to Premium for unlimited downloads" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upgrade to Premium for unlimited downloads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プレミアムにアップグレードして無制限にダウンロード"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nâng cấp Premium để tải không giới hạn"
           }
         }
       }
@@ -10297,94 +7504,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phiên bản %@ (%@)"
-          }
-        }
-      }
-    },
-    "Version %@ is now available. You're currently on %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %1$@ is now available. You're currently on %2$@."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "バージョン%1$@が利用可能です。現在のバージョンは%2$@です。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phiên bản %1$@ hiện đã có sẵn. Bạn đang sử dụng phiên bản %2$@."
-          }
-        }
-      }
-    },
-    "Video" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動画"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video"
-          }
-        }
-      }
-    },
-    "Video Quality" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video Quality"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "画質"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chất lượng video"
-          }
-        }
-      }
-    },
-    "Video unavailable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video unavailable"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動画を利用できません"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video không khả dụng"
           }
         }
       }
@@ -10500,28 +7619,6 @@
         }
       }
     },
-    "What's New" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What's New"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新機能"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Có gì mới"
-          }
-        }
-      }
-    },
     "Yearly" : {
       "comment" : "Product name for yearly subscription",
       "localizations" : {
@@ -10545,78 +7642,6 @@
         }
       }
     },
-    "You'll need to sign in again to access your music library, playlists, and personalized recommendations." : {
-
-    },
-    "You'll need to sign in again to access your YouTube Music library, playlists, and personalized recommendations." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You'll need to sign in again to access your YouTube Music library, playlists, and personalized recommendations."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YouTube Musicライブラリ、プレイリスト、おすすめにアクセスするには再度サインインする必要があります。"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn sẽ cần đăng nhập lại để truy cập thư viện YouTube Music, danh sách phát và các đề xuất dành riêng cho bạn."
-          }
-        }
-      }
-    },
-    "You've reached your free skip limit" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You've reached your free skip limit"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料スキップの上限に達しました"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn đã dùng hết lượt chuyển bài miễn phí"
-          }
-        }
-      }
-    },
-    "Your downloaded songs will appear here" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your downloaded songs will appear here"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ダウンロードした曲がここに表示されます"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Các bài hát đã tải sẽ xuất hiện ở đây"
-          }
-        }
-      }
-    },
     "Your Library" : {
       "localizations" : {
         "en" : {
@@ -10635,73 +7660,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thư viện của bạn"
-          }
-        }
-      }
-    },
-    "Your Library is Empty" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Library is Empty"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブラリは空です"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thư viện trống"
-          }
-        }
-      }
-    },
-    "YouTube Content" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YouTube Content"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YouTubeコンテンツ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nội dung YouTube"
-          }
-        }
-      }
-    },
-    "YouTube Terms of Service" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YouTube Terms of Service"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YouTube利用規約"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Điều khoản dịch vụ của YouTube"
           }
         }
       }

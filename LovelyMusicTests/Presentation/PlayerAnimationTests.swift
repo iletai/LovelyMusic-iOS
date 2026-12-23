@@ -7,27 +7,17 @@ private final class StubLyricsRepo: LyricsRepositoryProtocol {
     }
 }
 
-private final class StubPlayerRepo: PlayerRepositoryProtocol, @unchecked Sendable {
-    func resolveStreamURL(videoId: String) async throws -> (url: String, contentLength: Int64?) {
-        throw URLError(.notConnectedToInternet)
-    }
-    func resolveVideoStreamURL(videoId: String) async throws -> (url: String, contentLength: Int64?)? {
-        nil
-    }
-}
-
 @MainActor
 final class PlayerFeedbackTests: XCTestCase {
     private func makeViewModel() -> PlayerViewModel {
-        let engine = AudioEngine()
+        let engine = AudioEngine(
+            appleMusic: MockPlaybackBackend(), preview: MockPlaybackBackend(), canPlayCatalog: { true })
         return PlayerViewModel(
             audioEngine: engine,
-            resolveStreamUseCase: ResolveStreamUseCase(repository: StubPlayerRepo()),
             getLyricsUseCase: GetLyricsUseCase(repository: StubLyricsRepo()),
             managePlaylistUseCase: ManagePlaylistUseCase(repository: MockPlaylistRepository()),
             manageFavoritesUseCase: ManageFavoritesUseCase(repository: MockFavoritesRepository()),
-            premiumManager: PremiumManager(),
-            getRelatedSongsUseCase: GetRelatedSongsUseCase(repository: MockInnerTubeRepository())
+            premiumManager: PremiumManager()
         )
     }
 

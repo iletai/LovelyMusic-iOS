@@ -6,24 +6,14 @@ struct SettingsView: View {
     @Bindable var themeManager: ThemeManager
     @Environment(SleepTimerManager.self) private var sleepTimerManager
     @Environment(PremiumManager.self) private var premiumManager
-    @Environment(EqualizerManager.self) private var equalizerManager
     @Environment(LocalizationManager.self) private var localizationManager
-    @Environment(FeatureFlagManager.self) private var featureFlags
     @State private var showPaywall = false
-    @State private var showQualityPaywall = false
-    @State private var showEqualizerPaywall = false
     @State private var showOfferCodeRedemption = false
     // Haptic feedback triggers (SwiftUI native, replacing UIKit imperative calls)
     @State private var mediumHapticTrigger = false
-    @Namespace private var qualityNamespace
 
-    init(
-        authManager: YouTubeAuthManager, themeManager: ThemeManager,
-        audioCacheManager: AudioCacheManager
-    ) {
-        let vm = SettingsViewModel(authManager: authManager)
-        vm.audioCacheManager = audioCacheManager
-        _viewModel = State(initialValue: vm)
+    init(themeManager: ThemeManager) {
+        _viewModel = State(initialValue: SettingsViewModel())
         self.themeManager = themeManager
     }
 
@@ -37,87 +27,49 @@ struct SettingsView: View {
 
             ScrollView {
                 LazyVStack(spacing: Theme.Spacing.xl) {
-                    // MARK: - Account Card (Hero Identity)
-                    if featureFlags.isYouTubeAuthEnabled {
-                        accountCard
-                            .padding(.horizontal, Theme.Spacing.lg)
-                            .staggeredAppear(index: 0)
-                    }
-
                     // MARK: - Premium Section
-                    if featureFlags.isPremiumEnabled {
-                        premiumSection
-                            .padding(.horizontal, Theme.Spacing.lg)
-                            .staggeredAppear(index: 1)
-                    }
-
-                    // MARK: - Developer Toggle
-                    if featureFlags.isDevModeEnabled {
-                        SettingsGroup(header: "🧪 Developer") {
-                            SettingsRow(icon: "hammer.fill", title: "Premium Override") {
-                            CustomToggle(
-                                isOn: Binding(
-                                    get: { premiumManager.devPremiumOverride ?? false },
-                                    set: { premiumManager.devPremiumOverride = $0 }
-                                ))
-                        }
-                    }
-                    .overlay(
-                        RoundedRectangle(cornerRadius: Theme.CornerRadius.medium)
-                            .stroke(Color.orange, lineWidth: 1)
-                            .padding(.horizontal, Theme.Spacing.lg)
-                    )
-                }
+                    premiumSection
+                        .padding(.horizontal, Theme.Spacing.lg)
+                        .staggeredAppear(index: 1)
 
                 // MARK: - Appearance (elevated visual showcase)
-                if featureFlags.isAppearanceSettingsEnabled {
-                    appearanceSection
-                        .staggeredAppear(index: 2)
-                }
-
+                appearanceSection
+                    .staggeredAppear(index: 2)
                 // MARK: - Navigation Cards (Individual floating cards)
                 VStack(spacing: Theme.Spacing.md) {
-                    // Playback & Audio
+                    // Playback & Lyrics
                     NavigationLink {
-                        PlaybackAudioSettingsView(
+                        PlaybackSettingsView(
                             viewModel: viewModel,
-                            isPremium: premiumManager.isPremium,
-                            canAccessEqualizer: premiumManager.canAccess(.equalizer),
-                            equalizerPresetName: equalizerManager.selectedPreset.name,
                             sleepTimerIsActive: sleepTimerManager.isActive,
                             sleepTimerFormatted: sleepTimerManager.formattedRemaining,
-                            audioQualityPicker: AnyView(audioQualityPicker),
                             canAccessLyrics: premiumManager.canAccess(.syncedLyrics),
                             onCancelSleepTimer: {
                                 sleepTimerManager.cancel()
                                 viewModel.sleepTimer = .off
-                            },
-                            onShowEqualizerPaywall: {
-                                showEqualizerPaywall = true
-                                mediumHapticTrigger.toggle()
                             }
                         )
                     } label: {
                         settingsNavCard(
                             icon: "waveform",
                             accentColor: Theme.Colors.brandGradientStart,
-                            title: "Playback & Audio",
+                            title: "Playback & Lyrics",
                             subtitle: playbackSubtitle,
-                            badge: viewModel.audioQuality.displayName
+                            badge: nil
                         )
                     }
                     .buttonStyle(.bouncy)
 
                     // Language & Region
                     NavigationLink {
-                        LanguageRegionSettingsView(viewModel: viewModel)
+                        LanguageSettingsView()
                     } label: {
                         settingsNavCard(
                             icon: "globe.asia.fill",
                             accentColor: .blue,
-                            title: "Language & Region",
+                            title: "Language",
                             subtitle: languageSubtitle,
-                            badge: viewModel.region
+                            badge: nil
                         )
                     }
                     .buttonStyle(.bouncy)
@@ -173,37 +125,8 @@ struct SettingsView: View {
                 CustomBackButton(style: .plain)
             }
         }
-        .sheet(isPresented: $viewModel.showingLogin) {
-            YouTubeLoginView(authManager: viewModel.authManager) {
-                NotificationCenter.default.post(name: .settingsChanged, object: nil)
-            }
-        }
-        .sheet(isPresented: $showQualityPaywall) {
-            PaywallView()
-        }
-        .sheet(isPresented: $showEqualizerPaywall) {
-            PaywallView()
-        }
-        .task {
-            viewModel.capQualityIfNeeded(isPremium: premiumManager.isPremium)
-        }
-        .onChange(of: premiumManager.isPremium) { _, isPremium in
-            viewModel.capQualityIfNeeded(isPremium: isPremium)
-        }
         .onChange(of: viewModel.sleepTimer) { _, newValue in
             sleepTimerManager.start(option: newValue)
-        }
-        .alert("Sign Out?", isPresented: $viewModel.showSignOutAlert) {
-            Button("Sign Out", role: .destructive) {
-                withAnimation(Theme.AnimationPresets.smooth) {
-                    viewModel.signOut()
-                }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text(
-                "You'll need to sign in again to access your music library, playlists, and personalized recommendations."
-            )
         }
         .alert("Reset All Settings?", isPresented: $viewModel.showResetAllAlert) {
             Button("Reset", role: .destructive) {
@@ -212,7 +135,7 @@ struct SettingsView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(
-                "All preferences (playback, audio, language, privacy) will return to defaults. Your playlists, history, downloads, and account are not affected."
+                "All preferences (playback, audio, language, privacy) will return to defaults. Your playlists and history are not affected."
             )
         }
         .overlay(alignment: .top) {
@@ -351,7 +274,7 @@ struct SettingsView: View {
 
             // Horizontal legal links
             HStack(spacing: Theme.Spacing.md) {
-                if let url = URL(string: "https://www.iletai.qzz.io/policy#privacy-policy") {
+                if let url = URL(string: "https://www.iletai.dev/apps/lovelymusic/privacy") {
                     Link("Privacy Policy", destination: url)
                 }
 
@@ -359,7 +282,7 @@ struct SettingsView: View {
                     .fill(Theme.Colors.textTertiary)
                     .frame(width: 3, height: 3)
 
-                if let url = URL(string: "https://www.iletai.qzz.io/policy#terms-of-use") {
+                if let url = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
                     Link("Terms of Use", destination: url)
                 }
             }
@@ -413,15 +336,11 @@ struct SettingsView: View {
     }
 
     private var playbackSubtitle: String {
-        let quality = viewModel.audioQuality.displayName
-        let eq = equalizerManager.selectedPreset.name
-        return "\(quality) quality · \(eq)"
+        viewModel.sleepTimer == .off ? "Sleep timer, lyrics" : "Sleep timer: \(viewModel.sleepTimer.displayName)"
     }
 
     private var languageSubtitle: String {
-        let lang = localizationManager.currentLanguage.displayName
-        let region = regionName(viewModel.region)
-        return "\(lang) · \(region)"
+        localizationManager.currentLanguage.displayName
     }
 
     private var privacySubtitle: String {
@@ -435,154 +354,8 @@ struct SettingsView: View {
         return parts.isEmpty ? "Manage data & privacy" : parts.joined(separator: " · ")
     }
 
-    private func regionName(_ code: String) -> String {
-        switch code {
-        case "VN": return "Vietnam"
-        case "US": return "United States"
-        case "JP": return "Japan"
-        case "KR": return "Korea"
-        default: return code
-        }
-    }
-
     private var appVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
-    }
-
-    // MARK: - Account Card (Hero Identity)
-
-    @State private var avatarRingRotation: Double = 0
-
-    private var accountCard: some View {
-        VStack(spacing: 0) {
-            if viewModel.isLoggedIn {
-                HStack(spacing: Theme.Spacing.lg) {
-                    // Avatar with animated gradient ring
-                    ZStack {
-                        Circle()
-                            .stroke(
-                                AngularGradient(
-                                    colors: [
-                                        Theme.Colors.brandGradientStart,
-                                        Theme.Colors.brandGradientEnd,
-                                        Theme.Colors.brandGradientStart.opacity(0.6),
-                                        Theme.Colors.brandGradientStart
-                                    ],
-                                    center: .center
-                                ),
-                                lineWidth: 3
-                            )
-                            .frame(width: 58, height: 58)
-                            .rotationEffect(.degrees(avatarRingRotation))
-
-                        Image(systemName: "person.crop.circle.fill")
-                            .font(.system(size: 46))
-                            .foregroundStyle(Theme.Colors.brandGradientStart)
-                    }
-
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(viewModel.accountName ?? String(localized: "Music Account"))
-                            .font(Theme.Typography.title3)
-                            .foregroundStyle(Theme.Colors.textPrimary)
-
-                        if premiumManager.isPremium {
-                            HStack(spacing: Theme.Spacing.xxs) {
-                                Image(systemName: "crown.fill")
-                                    .font(.system(size: 10))
-                                Text("Premium")
-                                    .font(Theme.Typography.caption)
-                                    .fontWeight(.semibold)
-                            }
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, Theme.Spacing.sm)
-                            .padding(.vertical, Theme.Spacing.xxxs)
-                            .background(Theme.Colors.brandGradient, in: Capsule())
-                        } else {
-                            Text("Signed in")
-                                .font(Theme.Typography.caption)
-                                .foregroundStyle(Theme.Colors.textSecondary)
-                        }
-                    }
-                    Spacer()
-                }
-                .padding(.horizontal, Theme.Spacing.xl)
-                .padding(.vertical, Theme.Spacing.xl)
-                .transition(.scale.combined(with: .opacity))
-
-                Rectangle().fill(Theme.Colors.divider).frame(height: 0.5)
-                    .padding(.leading, 76)
-
-                Button(role: .destructive) {
-                    viewModel.showSignOutAlert = true
-                } label: {
-                    HStack {
-                        Image(systemName: "rectangle.portrait.and.arrow.right")
-                            .foregroundStyle(Theme.Colors.error)
-                        Text("Sign Out")
-                            .foregroundStyle(Theme.Colors.error)
-                        Spacer()
-                    }
-                    .font(Theme.Typography.body)
-                    .padding(.horizontal, Theme.Spacing.xl)
-                    .padding(.vertical, Theme.Spacing.lg)
-                }
-            } else {
-                Button {
-                    viewModel.showingLogin = true
-                } label: {
-                    HStack(spacing: Theme.Spacing.lg) {
-                        // Avatar placeholder with subtle gradient ring
-                        ZStack {
-                            Circle()
-                                .stroke(
-                                    Theme.Colors.textTertiary.opacity(0.3),
-                                    lineWidth: 2
-                                )
-                                .frame(width: 58, height: 58)
-
-                            Image(systemName: "person.crop.circle")
-                                .font(.system(size: 46))
-                                .foregroundStyle(Theme.Colors.textTertiary)
-                        }
-
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                            Text("Sign in")
-                                .font(Theme.Typography.title3)
-                                .foregroundStyle(Theme.Colors.textPrimary)
-                            Text("Access playlists & recommendations")
-                                .font(Theme.Typography.caption)
-                                .foregroundStyle(Theme.Colors.textSecondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(Theme.Colors.textTertiary)
-                    }
-                    .padding(.horizontal, Theme.Spacing.xl)
-                    .padding(.vertical, Theme.Spacing.xl)
-                }
-                .buttonStyle(.plain)
-                .transition(.scale.combined(with: .opacity))
-            }
-        }
-        .animation(Theme.AnimationPresets.smooth, value: viewModel.isLoggedIn)
-        .background(Theme.Colors.surfaceCard)
-        .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.large))
-        .overlay(
-            RoundedRectangle(cornerRadius: Theme.CornerRadius.large)
-                .stroke(Theme.Colors.divider, lineWidth: Theme.SizeTokens.dividerThick)
-        )
-        .shadow(
-            color: Theme.Shadows.small.color,
-            radius: Theme.Shadows.small.radius,
-            x: Theme.Shadows.small.x,
-            y: Theme.Shadows.small.y
-        )
-        .onAppear {
-            withAnimation(.linear(duration: 8).repeatForever(autoreverses: false)) {
-                avatarRingRotation = 360
-            }
-        }
     }
 
     // MARK: - Premium Section (Compact Redesign)
@@ -649,7 +422,7 @@ struct SettingsView: View {
                         .background(.white.opacity(0.2))
                         .clipShape(Capsule())
                 }
-                Text("HQ audio, lyrics, equalizer & more")
+                Text("Synced lyrics for every song")
                     .font(Theme.Typography.captionSecondary)
                     .foregroundStyle(.white.opacity(0.8))
             }
@@ -971,81 +744,5 @@ struct SettingsView: View {
         }
         .animation(Theme.AnimationPresets.smooth, value: themeManager.appearanceMode)
         .sensoryFeedback(.impact(weight: .light), trigger: themeManager.appearanceMode)
-    }
-
-    // MARK: - Audio Quality Picker (Premium-gated)
-
-    private var audioQualityPicker: some View {
-        HStack(spacing: Theme.Spacing.xxs) {
-            ForEach(AudioQuality.allCases, id: \.self) { quality in
-                let isSelected = viewModel.audioQuality == quality
-                let isLocked = quality == .high && !premiumManager.isPremium
-
-                Button {
-                    if isLocked {
-                        showQualityPaywall = true
-                        mediumHapticTrigger.toggle()
-                    } else {
-                        withAnimation(Theme.AnimationPresets.bouncy) {
-                            viewModel.audioQuality = quality
-                        }
-                    }
-                } label: {
-                    HStack(spacing: Theme.Spacing.xxs) {
-                        Text(quality.displayName)
-                            .font(Theme.Typography.caption)
-                            .fontWeight(isSelected ? .semibold : .medium)
-                        if isLocked {
-                            Image(systemName: "lock.fill")
-                                .font(.system(size: 8))
-                            Text("PRO")
-                                .font(.system(size: 8, weight: .bold))
-                        }
-                    }
-                    .foregroundStyle(
-                        isSelected
-                            ? .white
-                            : Theme.Colors.textSecondary
-                    )
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .padding(.vertical, Theme.Spacing.xs)
-                    .background {
-                        if isSelected {
-                            Capsule()
-                                .fill(Theme.Colors.brandGradient)
-                                .matchedGeometryEffect(id: "qualitySelector", in: qualityNamespace)
-                                .shadow(color: Theme.Colors.brandGradientStart.opacity(0.35), radius: 4, x: 0, y: 2)
-                        }
-                    }
-                    .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(Theme.Spacing.xxxs)
-        .fixedSize()
-        .background(Theme.Colors.surfaceCard, in: Capsule())
-    }
-
-    // MARK: - Helpers
-
-    private func regionDisplayName(_ code: String) -> String {
-        switch code {
-        case "VN": return String(localized: "🇻🇳 Vietnam")
-        case "US": return String(localized: "🇺🇸 United States")
-        case "JP": return String(localized: "🇯🇵 Japan")
-        case "KR": return String(localized: "🇰🇷 Korea")
-        default: return code
-        }
-    }
-
-    private func languageDisplayName(_ code: String) -> String {
-        switch code {
-        case "vi": return String(localized: "🇻🇳 Vietnamese")
-        case "en": return String(localized: "🇺🇸 English")
-        case "ja": return String(localized: "🇯🇵 Japanese")
-        case "ko": return String(localized: "🇰🇷 Korean")
-        default: return code
-        }
     }
 }

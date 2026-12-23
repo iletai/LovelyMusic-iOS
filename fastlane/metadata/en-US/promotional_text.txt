@@ -1,1 +1,1 @@
-A curated offline player for CC BY 3.0 music by Kevin MacLeod. No account, no streaming — just press play.
+A beautiful music player with synced lyrics, CarPlay and a sleep timer. Full songs need an Apple Music subscription; without one you can listen to 30-second previews.

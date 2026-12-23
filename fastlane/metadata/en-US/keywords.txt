@@ -1,1 +1,1 @@
-music,player,offline,instrumental,cc by,creative commons,lyrics,playlists,carplay,ambient
+music,player,lyrics,playlists,carplay,albums,artists,songs,charts,queue,sleep timer,discover

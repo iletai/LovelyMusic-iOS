@@ -80,15 +80,14 @@ final class TelemetryManagerTests: XCTestCase {
         let mockCrash = MockCrashProvider()
         let telemetry = TelemetryManager(analyticsProvider: mockAnalytics, crashProvider: mockCrash)
 
-        let engine = AudioEngine()
+        let engine = AudioEngine(
+            appleMusic: MockPlaybackBackend(), preview: MockPlaybackBackend(), canPlayCatalog: { true })
         let vm = PlayerViewModel(
             audioEngine: engine,
-            resolveStreamUseCase: ResolveStreamUseCase(repository: MockPlayerRepository()),
             getLyricsUseCase: GetLyricsUseCase(repository: MockLyricsRepository()),
             managePlaylistUseCase: ManagePlaylistUseCase(repository: MockPlaylistRepository()),
             manageFavoritesUseCase: ManageFavoritesUseCase(repository: MockFavoritesRepository()),
             premiumManager: PremiumManager(),
-            getRelatedSongsUseCase: GetRelatedSongsUseCase(repository: MockInnerTubeRepository()),
             telemetryManager: telemetry
         )
 
@@ -108,16 +107,6 @@ final class TelemetryManagerTests: XCTestCase {
         XCTAssertEqual(mockAnalytics.loggedEvents.count, 1)
         XCTAssertEqual(mockAnalytics.loggedEvents.first?.name, "song_play")
         XCTAssertEqual(mockAnalytics.loggedEvents.first?.params?["song_id"] as? String, "track_abc")
-        XCTAssertEqual(mockAnalytics.loggedEvents.first?.params?["title"] as? String, "Test Track")
-    }
-}
-
-private final class MockPlayerRepository: PlayerRepositoryProtocol, @unchecked Sendable {
-    func resolveStreamURL(videoId: String) async throws -> (url: String, contentLength: Int64?) {
-        ("https://example.com/audio.mp4", 1024)
-    }
-    func resolveVideoStreamURL(videoId: String) async throws -> (url: String, contentLength: Int64?)? {
-        nil
     }
 }
 

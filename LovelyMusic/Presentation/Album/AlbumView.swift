@@ -4,7 +4,6 @@ struct AlbumView: View {
     let browseId: String
     @State private var viewModel: AlbumViewModel
     @Environment(PlayerViewModel.self) private var playerVM
-    @Environment(FeatureFlagManager.self) private var featureFlags
     @Environment(DIContainer.self) private var container
     @State private var songForPlaylist: Song?
 
@@ -79,7 +78,7 @@ struct AlbumView: View {
                                 },
                                 onAddToPlaylist: { songForPlaylist = song },
                                 onToggleFavorite: { Task { await playerVM.toggleFavorite(song: song) } },
-                                shareURL: song.youtubeURL,
+                                shareURL: song.link,
                                 shareMessage: "\u{1F3B5} \(song.title) - \(song.artistName)",
                                 onGoToArtist: song.artistId.map { artistId in
                                     {
@@ -101,24 +100,6 @@ struct AlbumView: View {
                             }
                         }
                         .staggeredAppear(index: index)
-                        .onAppear {
-                            if song.id == album.songs.last?.id && viewModel.hasMoreSongs {
-                                viewModel.loadMoreSongs()
-                            }
-                        }
-
-                        // Inline ad every N songs (CMS-configurable)
-                        if (index + 1) % featureFlags.adsSongInterval == 0
-                            && index < album.songs.count - 1
-                        {
-                            InlineFeedAdView()
-                        }
-                    }
-
-                    if viewModel.isLoadingMore {
-                        ProgressView()
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, Theme.Spacing.md)
                     }
                 }
             } else if viewModel.isLoading {

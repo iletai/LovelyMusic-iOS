@@ -1,4 +1,3 @@
-import AVKit
 import SwiftUI
 import os
 
@@ -7,117 +6,16 @@ struct FullPlayerView: View {
     @Environment(PremiumManager.self) private var premiumManager
     @Environment(SleepTimerManager.self) private var sleepTimerManager
     @Environment(DIContainer.self) private var container
-    @Environment(FeatureFlagManager.self) private var featureFlags
     @Environment(\.dismiss) private var dismiss
     @State private var dragOffset: CGFloat = 0
     @State private var showAddToPlaylist = false
-    @State private var showPaywall = false
-    @State private var showYouTubeLogin = false
-    @State private var showYouTubeLoginAlert = false
-    @State private var isVideoFullScreen = false
-    /// Snapshot of currentTime at last interaction — used in share menu
-    /// to avoid re-evaluating the Menu body every ~0.5s as currentTime ticks.
-    @State private var shareTimestamp: Int = 0
-    @Environment(\.scenePhase) private var scenePhase
-
     var body: some View {
         playerContent
             .environment(\.colorScheme, .dark)
-            .fullScreenCover(isPresented: $isVideoFullScreen) {
-                videoFullScreenView
-                    .onAppear {
-                        // Force-rotate to landscape immediately; user can
-                        // switch between landscapeLeft/Right freely while in
-                        // fullscreen. Portrait is restored on dismiss.
-                        OrientationLock.shared.enterFullscreen()
-                    }
-            }
-            .onChange(of: isVideoFullScreen) { _, presented in
-                if !presented {
-                    OrientationLock.shared.set(.portrait)
-                }
-            }
-            .onChange(of: playerVM.videoPlayer == nil) { _, isNil in
-                // Defensive: if the underlying AVPlayer is torn down while
-                // fullscreen is presented (e.g., user toggled off video
-                // mode, or track switched to a non-video song), force-dismiss
-                // the cover so the user isn't stranded with no controls.
-                if isNil, isVideoFullScreen {
-                    isVideoFullScreen = false
-                }
-            }
-            .onChange(of: scenePhase) { _, newPhase in
-                playerVM.updateTransferConsentPresentation(
-                    applicationIsActive: newPhase == .active,
-                    phoneUIAvailable: true
-                )
-                // Only pause/resume the video layer here. Seek-sync is
-                // handled centrally inside AudioEngine, so don't double-call
-                // it from the view (it would cause a visible jump-back when
-                // the app returns from background).
-                if newPhase == .background, playerVM.isVideoMode {
-                    playerVM.videoPlayer?.pause()
-                } else if newPhase == .active, playerVM.isVideoMode, playerVM.isPlaying {
-                    playerVM.videoPlayer?.play()
-                }
-            }
-            .onAppear {
-                playerVM.updateTransferConsentPresentation(
-                    applicationIsActive: scenePhase == .active,
-                    phoneUIAvailable: true
-                )
-            }
-            .onDisappear {
-                playerVM.updateTransferConsentPresentation(
-                    applicationIsActive: scenePhase == .active,
-                    phoneUIAvailable: false
-                )
-            }
-            .alert("Prepare this song for playback?", isPresented: transferConsentIsPresented) {
-                Button("Not Now", role: .cancel) {
-                    playerVM.respondToTransferConsent(.decline)
-                }
-                Button("Continue") {
-                    playerVM.respondToTransferConsent(.accept)
-                }
-            } message: {
-                if let consent = playerVM.transferConsentViewState {
-                    Text(transferConsentMessage(consent))
-                }
-            }
-            .overlay(alignment: .top) {
-                if playerVM.showSkipLimitNudge {
-                    skipLimitNudgeBanner
-                }
-            }
-            .onChange(of: playerVM.showSkipLimitNudge) { _, shown in
-                guard shown else { return }
-                Task {
-                    try? await Task.sleep(nanoseconds: 3_000_000_000)
-                    playerVM.showSkipLimitNudge = false
-                }
-            }
             .sensoryFeedback(.impact(weight: .medium), trigger: playerVM.isPlaying)
             .sensoryFeedback(.selection, trigger: playerVM.currentSong?.id)
             .sensoryFeedback(.impact(weight: .light), trigger: playerVM.shuffleEnabled)
             .sensoryFeedback(.impact(weight: .light), trigger: playerVM.repeatMode)
-    }
-
-    private var skipLimitNudgeBanner: some View {
-        VStack(spacing: Theme.Spacing.xxxs) {
-            Text("You've reached your free skip limit")
-                .font(Theme.Typography.caption.weight(.semibold))
-                .foregroundStyle(Theme.Colors.textPrimary)
-            Text("Upgrade for unlimited skips")
-                .font(Theme.Typography.captionSecondary)
-                .foregroundStyle(Theme.Colors.brandGradientStart)
-        }
-        .padding(.horizontal, Theme.Spacing.lg)
-        .padding(.vertical, Theme.Spacing.sm)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: Theme.CornerRadius.medium))
-        .padding(.top, Theme.Spacing.xxxl)
-        .transition(.move(edge: .top).combined(with: .opacity))
     }
 
     private var playerContent: some View {
@@ -171,70 +69,13 @@ struct FullPlayerView: View {
                             Spacer()
                             Menu {
                                 if let song = playerVM.currentSong {
-                                    // Share with current timestamp deep link
-                                    if song.hasYouTubeOrigin {
-                                        if let shareURL = song.youtubeURL(atSecond: shareTimestamp)
-                                        {
-                                            ShareLink(
-                                                item: shareURL,
-                                                subject: Text(song.title),
-                                                message: Text(
-                                                    "🎵 \(song.title) - \(song.artistName) at \(Song.formatTimestamp(shareTimestamp))"
-                                                )
-                                            ) {
-                                                Label(
-                                                    "Share at \(Song.formatTimestamp(shareTimestamp))",
-                                                    systemImage: "square.and.arrow.up")
-                                            }
-                                        }
-                                        if let url = song.youtubeURL {
-                                            ShareLink(
-                                                item: url,
-                                                subject: Text(song.title),
-                                                message: Text(
-                                                    "🎵 \(song.title) - \(song.artistName)")
-                                            ) {
-                                                Label("Share from Start", systemImage: "link")
-                                            }
-                                        }
-                                    } else {
-                                        // Local-only song — share text only
-                                        ShareLink(item: "🎵 \(song.title) - \(song.artistName)") {
+                                    if let url = song.link {
+                                        ShareLink(
+                                            item: url,
+                                            subject: Text(song.title),
+                                            message: Text("🎵 \(song.title) - \(song.artistName)")
+                                        ) {
                                             Label("Share", systemImage: "square.and.arrow.up")
-                                        }
-                                    }
-                                    if featureFlags.isDownloadEnabled {
-                                        Button {
-                                            if container.downloadManager.isDownloaded(
-                                                songId: song.id)
-                                            {
-                                                container.downloadManager.removeDownload(
-                                                    songId: song.id)
-                                            } else if premiumManager.canDownload(
-                                                currentCount: container.downloadManager
-                                                    .downloadCount)
-                                            {
-                                                container.downloadManager.downloadSong(song)
-                                            } else {
-                                                showPaywall = true
-                                            }
-                                        } label: {
-                                            if container.downloadManager.isDownloaded(
-                                                songId: song.id)
-                                            {
-                                                Label("Remove Download", systemImage: "trash")
-                                            } else if !premiumManager.canDownload(
-                                                currentCount: container.downloadManager
-                                                    .downloadCount)
-                                            {
-                                                Label(
-                                                    "Download (Limit Reached)",
-                                                    systemImage: "lock.fill")
-                                            } else {
-                                                Label(
-                                                    downloadMenuLabel,
-                                                    systemImage: "arrow.down.circle")
-                                            }
                                         }
                                     }
                                 }
@@ -262,86 +103,16 @@ struct FullPlayerView: View {
                                     .frame(width: 44, height: 44)
                             }
                             .accessibilityLabel("More options")
-                            // Snapshot timestamp when the menu button area first appears
-                            // and whenever the song changes. This avoids reading playerVM.currentTime
-                            // inside the Menu closure (which would re-evaluate every ~0.5s).
-                            .onAppear { shareTimestamp = Int(playerVM.currentTime) }
-                            .onChange(of: playerVM.currentSong?.id) {
-                                shareTimestamp = Int(playerVM.currentTime)
-                            }
                         }
                         .padding(.horizontal, Theme.Spacing.sm)
                     }
                     .padding(.top, Theme.Spacing.md)
 
-                    // Content slot: lyrics / video / vinyl disc share the same flexible space
+                    // Content slot: lyrics / vinyl disc share the same flexible space
                     Group {
                         if playerVM.isLyricsVisible {
                             inlineLyricsView(geo: geo)
                                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
-                        } else if featureFlags.isVideoPlaybackEnabled, playerVM.isVideoMode,
-                            let vp = playerVM.videoPlayer, !isVideoFullScreen
-                        {
-                            VStack {
-                                Spacer()
-                                VideoSurfaceView(player: vp)
-                                    .aspectRatio(16 / 9, contentMode: .fit)
-                                    .clipShape(
-                                        RoundedRectangle(
-                                            cornerRadius: Theme.CornerRadius.large,
-                                            style: .continuous)
-                                    )
-                                    .shadow(color: .black.opacity(0.4), radius: 20, y: 10)
-                                    .padding(.horizontal, Theme.Spacing.lg)
-                                    .allowsHitTesting(false)
-                                    .overlay(alignment: .topTrailing) {
-                                        Button {
-                                            withAnimation(.easeInOut(duration: 0.3)) {
-                                                isVideoFullScreen = true
-                                            }
-                                        } label: {
-                                            Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                                .font(.caption)
-                                                .foregroundStyle(.white)
-                                                .padding(Theme.Spacing.sm)
-                                                .background(.ultraThinMaterial, in: Circle())
-                                        }
-                                        .padding(Theme.Spacing.sm)
-                                        .accessibilityLabel("Expand video to full screen")
-                                    }
-                                Spacer()
-                            }
-                            .transition(.opacity.combined(with: .scale(scale: 0.95)))
-                        } else if featureFlags.isVideoPlaybackEnabled, playerVM.isVideoMode,
-                            playerVM.videoLoadState == .unavailable
-                                || playerVM.videoLoadState != .loading
-                                    && playerVM.videoPlayer == nil
-                        {
-                            VStack(spacing: Theme.Spacing.lg) {
-                                Spacer()
-                                Image(systemName: "video.slash.fill")
-                                    .font(.system(size: 48))
-                                    .foregroundStyle(Theme.Colors.textTertiary)
-                                Text("Video unavailable")
-                                    .font(Theme.Typography.headline)
-                                    .foregroundStyle(Theme.Colors.textSecondary)
-                                Text("This track doesn't have a video stream")
-                                    .font(Theme.Typography.subheadline)
-                                    .foregroundStyle(Theme.Colors.textTertiary)
-                                Button {
-                                    playerVM.toggleVideoMode()
-                                } label: {
-                                    Text("Switch to Audio")
-                                        .font(Theme.Typography.subheadline)
-                                        .fontWeight(.medium)
-                                        .foregroundStyle(.white)
-                                        .padding(.horizontal, Theme.Spacing.xl)
-                                        .padding(.vertical, Theme.Spacing.md)
-                                        .background(Theme.Colors.brandGradient, in: Capsule())
-                                }
-                                Spacer()
-                            }
-                            .transition(.opacity.combined(with: .scale(scale: 0.95)))
                         } else {
                             VStack {
                                 Spacer()
@@ -360,7 +131,6 @@ struct FullPlayerView: View {
                     }
                     .frame(maxHeight: .infinity)
                     .animation(Theme.AnimationPresets.smooth, value: playerVM.isLyricsVisible)
-                    .animation(Theme.AnimationPresets.smooth, value: playerVM.isVideoMode)
 
                     // Song info
                     HStack {
@@ -407,6 +177,10 @@ struct FullPlayerView: View {
                     // Progress slider + time labels (isolated sub-view to avoid 2x/sec re-renders)
                     PlayerProgressSection()
 
+                    if playerVM.isPlayingPreviews {
+                        PreviewNoticeView()
+                    }
+
                     // Transport controls
                     PlayerControlsView(
                         isPlaying: playerVM.isPlaying,
@@ -415,8 +189,6 @@ struct FullPlayerView: View {
                         shuffleEnabled: playerVM.shuffleEnabled,
                         repeatMode: playerVM.repeatMode,
                         dominantColor: playerVM.dominantColor,
-                        isFreeUser: playerVM.isFreeUser,
-                        remainingSkips: playerVM.remainingSkips,
                         currentSongId: playerVM.currentSong?.id,
                         onShuffle: { playerVM.toggleShuffle() },
                         onPrevious: { playerVM.previous() },
@@ -430,19 +202,10 @@ struct FullPlayerView: View {
                     PlayerBottomBarView(
                         playbackSpeedLabel: playerVM.playbackSpeedLabel,
                         playbackSpeed: playerVM.playbackSpeed,
-                        isAutoplayEnabled: playerVM.isAutoplayEnabled,
-                        isVideoMode: playerVM.isVideoMode,
                         isLyricsVisible: playerVM.isLyricsVisible,
                         canAccessFullLyrics: playerVM.canAccessFullLyrics,
-                        isVideoPlaybackEnabled: featureFlags.isVideoPlaybackEnabled,
                         dominantColor: playerVM.dominantColor,
                         onCycleSpeed: { playerVM.cyclePlaybackSpeed() },
-                        onToggleAutoplay: { playerVM.toggleAutoplay() },
-                        onToggleVideo: {
-                            withAnimation(Theme.AnimationPresets.bouncy) {
-                                playerVM.toggleVideoMode()
-                            }
-                        },
                         onToggleLyrics: {
                             withAnimation(Theme.AnimationPresets.bouncy) {
                                 playerVM.isLyricsVisible.toggle()
@@ -457,40 +220,7 @@ struct FullPlayerView: View {
                 }
 
                 // Error overlay
-                if let error = playerVM.guardedPlaybackError {
-                    VStack(spacing: Theme.Spacing.md) {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .font(.largeTitle)
-                            .foregroundStyle(Theme.Colors.error)
-                        Text("Playback Paused")
-                            .font(Theme.Typography.headline)
-                            .foregroundStyle(Theme.Colors.textPrimary)
-                        Text(playerVM.guardedPlaybackErrorMessage(error))
-                            .font(Theme.Typography.subheadline)
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                            .multilineTextAlignment(.center)
-                        if error.isRecoverable {
-                            Button {
-                                playerVM.retryGuardedPlayback()
-                            } label: {
-                                Label("Retry", systemImage: "arrow.clockwise")
-                                    .font(Theme.Typography.subheadline.weight(.semibold))
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, Theme.Spacing.xl)
-                                    .padding(.vertical, Theme.Spacing.sm)
-                                    .background(Theme.Colors.brandGradient, in: Capsule())
-                            }
-                            .buttonStyle(.bouncy)
-                        }
-                    }
-                    .padding(Theme.Spacing.xl)
-                    .background(
-                        .ultraThinMaterial,
-                        in: RoundedRectangle(cornerRadius: Theme.CornerRadius.medium)
-                    )
-                    .padding(.horizontal, Theme.Spacing.xl)
-                    .transition(.scale.combined(with: .opacity))
-                } else if let error = playerVM.streamError {
+                if let error = playerVM.streamError {
                     VStack(spacing: Theme.Spacing.md) {
                         Image(systemName: playerVM.streamErrorCategory?.icon ?? "exclamationmark.triangle.fill")
                             .font(.largeTitle)
@@ -510,26 +240,6 @@ struct FullPlayerView: View {
                                 .multilineTextAlignment(.center)
                         }
                         #endif
-                        if featureFlags.isYouTubeAuthEnabled && !container.authManager.isLoggedIn {
-                            Button {
-                                showYouTubeLogin = true
-                            } label: {
-                                Label("Sign in to YouTube", systemImage: "person.crop.circle.badge.plus")
-                                    .font(Theme.Typography.subheadline.weight(.semibold))
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, Theme.Spacing.xl)
-                                    .padding(.vertical, Theme.Spacing.sm)
-                                    .background(
-                                        LinearGradient(
-                                            colors: [Color.red, Color.orange],
-                                            startPoint: .leading,
-                                            endPoint: .trailing
-                                        ),
-                                        in: Capsule()
-                                    )
-                            }
-                            .buttonStyle(.bouncy)
-                        }
                         if playerVM.canRetry {
                             Button {
                                 playerVM.retryCurrentSong()
@@ -585,9 +295,6 @@ struct FullPlayerView: View {
             QueueView()
                 .environment(playerVM)
         }
-        .fullScreenCover(isPresented: $showPaywall) {
-            PaywallView()
-        }
         .sheet(isPresented: $showAddToPlaylist) {
             if let song = playerVM.currentSong {
                 AddToPlaylistSheet(
@@ -601,15 +308,6 @@ struct FullPlayerView: View {
         }
         .sheet(
             isPresented: Binding(
-                get: { playerVM.showSkipLimitPaywall },
-                set: { playerVM.showSkipLimitPaywall = $0 }
-            )
-        ) {
-            PaywallView()
-                .environment(premiumManager)
-        }
-        .sheet(
-            isPresented: Binding(
                 get: { playerVM.showLyricsPaywall },
                 set: { playerVM.showLyricsPaywall = $0 }
             )
@@ -617,48 +315,6 @@ struct FullPlayerView: View {
             PaywallView()
                 .environment(premiumManager)
         }
-        .sheet(isPresented: $showYouTubeLogin) {
-            YouTubeLoginView(authManager: container.authManager) {
-                NotificationCenter.default.post(name: .settingsChanged, object: nil)
-                playerVM.retryCurrentSong()
-            }
-        }
-        .onChange(of: playerVM.showYouTubeLoginPrompt) { _, shouldPrompt in
-            if shouldPrompt && featureFlags.isYouTubeAuthEnabled && !container.authManager.isLoggedIn {
-                showYouTubeLoginAlert = true
-                playerVM.showYouTubeLoginPrompt = false
-            }
-        }
-        .alert("Sign in required", isPresented: $showYouTubeLoginAlert) {
-            Button("Sign in") {
-                showYouTubeLogin = true
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This content requires signing in with a YouTube account. Would you like to sign in now?")
-        }
-    }
-
-    private var transferConsentIsPresented: Binding<Bool> {
-        Binding(
-            get: { playerVM.transferConsentViewState != nil },
-            set: { isPresented in
-                if !isPresented, playerVM.transferConsentViewState != nil {
-                    playerVM.respondToTransferConsent(.dismissed)
-                }
-            }
-        )
-    }
-
-    private func transferConsentMessage(_ consent: TransferConsentViewState) -> String {
-        let network = TransferEstimateFormatter.upperBoundString(
-            bytes: consent.networkUpperBoundBytes
-        )
-        let storage = TransferEstimateFormatter.upperBoundString(
-            bytes: consent.temporaryStorageUpperBoundBytes
-        )
-        let target = Song.formatTimestamp(Int(consent.targetSeconds.rounded(.down)))
-        return "This may use \(network) of network data and \(storage) of temporary storage. Playback will resume near \(target)."
     }
 
     @ViewBuilder
@@ -738,22 +394,6 @@ struct FullPlayerView: View {
         }
     }
 
-    private var downloadMenuLabel: String {
-        if premiumManager.isPremium {
-            return String(localized: "Download")
-        }
-        let remaining = premiumManager.freeDownloadLimit - container.downloadManager.downloadCount
-        return String(localized: "Download (\(remaining)/\(premiumManager.freeDownloadLimit) left)")
-    }
-
-    // MARK: - Full Screen Video
-
-    @ViewBuilder
-    private var videoFullScreenView: some View {
-        if playerVM.videoPlayer != nil {
-            FullScreenVideoPlayerView(onClose: { isVideoFullScreen = false })
-        }
-    }
 }
 
 // MARK: - Isolated Sub-Views (prevent 2x/sec body re-evaluation)

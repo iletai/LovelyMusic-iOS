@@ -1,17 +1,13 @@
 import Foundation
 
 final class BrowseHomeUseCase {
-    private let repository: InnerTubeRepositoryProtocol
+    private let repository: MusicCatalogRepositoryProtocol
 
-    init(repository: InnerTubeRepositoryProtocol) {
+    init(repository: MusicCatalogRepositoryProtocol) {
         self.repository = repository
     }
 
-    func execute(params: String? = nil) async throws -> HomeResult {
-        try await repository.browseHome(params: params)
-    }
-
-    func loadMore(token: String) async throws -> HomeResult {
-        try await repository.browseHomeContinuation(token: token)
+    func execute() async throws -> HomeResult {
+        try await repository.browseHome()
     }
 }

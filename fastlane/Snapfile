@@ -4,8 +4,7 @@
 devices([
   "iPhone 16 Pro Max",
   "iPhone 16 Plus",
-  "iPhone 16 Pro",
-  "iPad Pro 13-inch (M4)"
+  "iPhone 16 Pro"
 ])
 
 languages([

@@ -13,9 +13,7 @@ final class SearchViewModel {
     private(set) var suggestions: [String] = []
     private(set) var results: SearchResult = .empty
     private(set) var isSearching = false
-    private(set) var isLoadingMore = false
     private(set) var error: String?
-    private(set) var paginationError: String?
     private(set) var hasCompletedSearch = false
     private(set) var resultRevision = 0
 
@@ -30,16 +28,10 @@ final class SearchViewModel {
     }
 
     private(set) var searchHistory: [String] = []
-    private(set) var moodAndGenres: [MoodAndGenre] = []
     private(set) var exploreSections: [MusicSection] = []
     private(set) var isLoadingExplore = false
 
     private nonisolated static let historyKey = "search_history"
-
-    private(set) var trendingSuggestions: [String] = []
-    private(set) var isLoadingTrending = false
-    @ObservationIgnored
-    private var trendingTask: Task<Void, Never>?
 
     private func loadHistory() {
         // Migrate from legacy key if needed
@@ -88,8 +80,6 @@ final class SearchViewModel {
     @ObservationIgnored
     private var searchExecuteTask: Task<Void, Never>?
     @ObservationIgnored
-    private var loadMoreTask: Task<Void, Never>?
-    @ObservationIgnored
     private var requestGeneration = 0
     @ObservationIgnored
     private var shouldApplyDefaultFilter = true
@@ -105,9 +95,7 @@ final class SearchViewModel {
     deinit {
         searchTask?.cancel()
         searchExecuteTask?.cancel()
-        loadMoreTask?.cancel()
         exploreTask?.cancel()
-        trendingTask?.cancel()
     }
 
     // MARK: - Actions
@@ -129,7 +117,6 @@ final class SearchViewModel {
         hasCompletedSearch = false
         isSearching = true
         error = nil
-        paginationError = nil
 
         searchExecuteTask = Task { [weak self] in
             guard let self, !Task.isCancelled, requestGeneration == generation else { return }
@@ -158,43 +145,6 @@ final class SearchViewModel {
         }
     }
 
-    func loadMore() {
-        guard let continuation = results.continuation, !isLoadingMore else { return }
-        loadMoreTask?.cancel()
-        let generation = requestGeneration
-        isLoadingMore = true
-        paginationError = nil
-        loadMoreTask = Task { [weak self] in
-            guard let self, !Task.isCancelled, requestGeneration == generation else { return }
-            defer {
-                if requestGeneration == generation {
-                    isLoadingMore = false
-                }
-            }
-
-            do {
-                let more = try await searchUseCase.continueSearch(token: continuation)
-                guard !Task.isCancelled, requestGeneration == generation else { return }
-
-                let merged = normalizedResult(
-                    ContentPreferences.filtered(
-                        SearchResult(
-                            songs: results.songs + more.songs,
-                            albums: results.albums + more.albums,
-                            artists: results.artists + more.artists,
-                            playlists: results.playlists + more.playlists,
-                            continuation: more.continuation
-                        )
-                    )
-                )
-                results = cappedResult(merged)
-            } catch {
-                guard !Task.isCancelled, requestGeneration == generation else { return }
-                paginationError = error.localizedDescription
-            }
-        }
-    }
-
     func selectSuggestion(_ suggestion: String) {
         query = suggestion
         search()
@@ -215,26 +165,8 @@ final class SearchViewModel {
         resetFilterToDefault()
     }
 
-    func loadTrending() {
-        guard trendingSuggestions.isEmpty else { return }
-        trendingTask?.cancel()
-        trendingTask = Task { [weak self] in
-            guard let self, !Task.isCancelled else { return }
-            isLoadingTrending = true
-            do {
-                let results = try await searchUseCase.suggestions(query: "")
-                guard !Task.isCancelled else { return }
-                trendingSuggestions = results
-            } catch {
-                guard !Task.isCancelled else { return }
-                Log.ui.error("Failed to load trending suggestions: \(error)")
-            }
-            isLoadingTrending = false
-        }
-    }
-
     func loadExplore() {
-        guard moodAndGenres.isEmpty && exploreSections.isEmpty else { return }
+        guard exploreSections.isEmpty else { return }
         exploreTask?.cancel()
         exploreTask = Task { [weak self] in
             guard let self, !Task.isCancelled else { return }
@@ -242,7 +174,6 @@ final class SearchViewModel {
             do {
                 let result = try await browseHomeUseCase.execute()
                 guard !Task.isCancelled else { return }
-                moodAndGenres = result.moodAndGenres
                 exploreSections = Array(result.sections.prefix(3))
             } catch {
                 guard !Task.isCancelled else { return }
@@ -257,11 +188,8 @@ final class SearchViewModel {
     private func invalidateResultRequests() {
         requestGeneration &+= 1
         searchExecuteTask?.cancel()
-        loadMoreTask?.cancel()
         searchExecuteTask = nil
-        loadMoreTask = nil
         isSearching = false
-        isLoadingMore = false
     }
 
     private func normalizedResult(_ result: SearchResult) -> SearchResult {
@@ -269,8 +197,7 @@ final class SearchViewModel {
             songs: unique(result.songs, by: \.id),
             albums: unique(result.albums, by: \.id),
             artists: unique(result.artists, by: \.id),
-            playlists: unique(result.playlists, by: \.id),
-            continuation: result.continuation
+            playlists: unique(result.playlists, by: \.id)
         )
     }
 
@@ -282,18 +209,6 @@ final class SearchViewModel {
         return elements.filter { seen.insert($0[keyPath: id]).inserted }
     }
 
-    private func cappedResult(_ result: SearchResult) -> SearchResult {
-        let maxSongs = 200
-        let maxOther = 50
-        return SearchResult(
-            songs: Array(result.songs.suffix(maxSongs)),
-            albums: Array(result.albums.suffix(maxOther)),
-            artists: Array(result.artists.suffix(maxOther)),
-            playlists: Array(result.playlists.suffix(maxOther)),
-            continuation: result.continuation
-        )
-    }
-
     private func onQueryChanged() {
         searchTask?.cancel()
         invalidateResultRequests()
@@ -301,7 +216,6 @@ final class SearchViewModel {
         results = .empty
         hasCompletedSearch = false
         error = nil
-        paginationError = nil
 
         let suggestionQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !suggestionQuery.isEmpty else {

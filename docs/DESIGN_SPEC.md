@@ -1,7 +1,7 @@
 # LovelyMusic Design Specification
 
 > Comprehensive UI/UX redesign specification for a production-quality iOS music streaming app.
-> Inspired by Spotify, Apple Music, and YouTube Music.
+> Inspired by modern streaming players.
 
 ## Table of Contents
 

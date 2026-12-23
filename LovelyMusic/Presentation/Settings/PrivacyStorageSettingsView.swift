@@ -12,7 +12,7 @@ struct PrivacyStorageSettingsView: View {
                 // MARK: - History
                 SettingsGroup(
                     header: "History",
-                    footer: "Paused history prevents played tracks and search terms from influencing your recommendations."
+                    footer: "Paused history stops recently played songs and search terms from being saved on this device."
                 ) {
                     SettingsRow(
                         icon: "clock.arrow.circlepath",
@@ -97,7 +97,7 @@ struct PrivacyStorageSettingsView: View {
                 // MARK: - Storage
                 SettingsGroup(
                     header: "Storage",
-                    footer: "Audio caching speeds up song loading and saves cellular data on repeated plays."
+                    footer: "Cached artwork speeds up browsing and saves cellular data."
                 ) {
                     SettingsRow(
                         icon: "internaldrive.fill",
@@ -172,7 +172,7 @@ struct PrivacyStorageSettingsView: View {
             Button("Clear", role: .destructive) { viewModel.clearCache() }
             Button("Cancel", role: .cancel) { }
         } message: {
-            Text("This will remove cached images and downloaded audio. Your playlists and history are not affected.")
+            Text("This will remove cached images. Your playlists and history are not affected.")
         }
     }
 }

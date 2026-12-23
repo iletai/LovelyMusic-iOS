@@ -8,8 +8,10 @@ struct ContentPreferences {
     }
 
     static func filteredSongs(_ songs: [Song]) -> [Song] {
-        guard hidesExplicitContent else { return songs }
-        return songs.filter { !$0.isExplicit }
+        // Songs saved by earlier versions use identifiers Apple Music cannot play.
+        let playable = songs.filter { !$0.isLegacyIdentifier }
+        guard hidesExplicitContent else { return playable }
+        return playable.filter { !$0.isExplicit }
     }
 
     static func filtered(_ result: SearchResult) -> SearchResult {
@@ -17,8 +19,7 @@ struct ContentPreferences {
             songs: filteredSongs(result.songs),
             albums: result.albums,
             artists: result.artists,
-            playlists: result.playlists,
-            continuation: result.continuation
+            playlists: result.playlists
         )
     }
 

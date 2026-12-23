@@ -1,0 +1,28 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAppleMusicUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LovelyMusic uses your Apple Music account to browse the catalog and play music."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LovelyMusicは、カタログの閲覧と音楽の再生のためにApple Musicアカウントを使用します。"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LovelyMusic sử dụng tài khoản Apple Music của bạn để duyệt danh mục và phát nhạc."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

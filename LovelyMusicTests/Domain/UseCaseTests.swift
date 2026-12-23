@@ -3,9 +3,9 @@ import XCTest
 
 final class SearchMusicUseCaseTests: XCTestCase {
     func testSearchReturnsResults() async throws {
-        let mock = MockInnerTubeRepository()
+        let mock = MockMusicCatalogRepository()
         let song = Song(id: "v1", title: "Song", artistName: "Art", artistId: nil, albumName: nil, albumId: nil, duration: 200, thumbnailURL: nil)
-        mock.searchResult = SearchResult(songs: [song], albums: [], artists: [], playlists: [], continuation: nil)
+        mock.searchResult = SearchResult(songs: [song], albums: [], artists: [], playlists: [])
 
         let useCase = SearchMusicUseCase(repository: mock)
         let result = try await useCase.execute(query: "test")
@@ -14,14 +14,14 @@ final class SearchMusicUseCaseTests: XCTestCase {
     }
 
     func testSearchWithFilter() async throws {
-        let mock = MockInnerTubeRepository()
+        let mock = MockMusicCatalogRepository()
         let useCase = SearchMusicUseCase(repository: mock)
         let result = try await useCase.execute(query: "test", filter: .songs)
         XCTAssertTrue(result.songs.isEmpty)
     }
 
     func testSearchSuggestions() async throws {
-        let mock = MockInnerTubeRepository()
+        let mock = MockMusicCatalogRepository()
         mock.suggestions = ["hello", "hello world"]
 
         let useCase = SearchMusicUseCase(repository: mock)
@@ -31,7 +31,7 @@ final class SearchMusicUseCaseTests: XCTestCase {
     }
 
     func testSearchThrows() async {
-        let mock = MockInnerTubeRepository()
+        let mock = MockMusicCatalogRepository()
         mock.shouldThrow = true
 
         let useCase = SearchMusicUseCase(repository: mock)
@@ -44,7 +44,7 @@ final class SearchMusicUseCaseTests: XCTestCase {
     }
 
     func testSuggestionsThrows() async {
-        let mock = MockInnerTubeRepository()
+        let mock = MockMusicCatalogRepository()
         mock.shouldThrow = true
 
         let useCase = SearchMusicUseCase(repository: mock)
@@ -59,8 +59,8 @@ final class SearchMusicUseCaseTests: XCTestCase {
 
 final class BrowseHomeUseCaseTests: XCTestCase {
     func testBrowseHomeReturnsResults() async throws {
-        let mock = MockInnerTubeRepository()
-        mock.homeResult = HomeResult(sections: [MusicSection(title: "Quick picks", items: [])], continuation: nil)
+        let mock = MockMusicCatalogRepository()
+        mock.homeResult = HomeResult(sections: [MusicSection(title: "Quick picks", items: [])])
 
         let useCase = BrowseHomeUseCase(repository: mock)
         let result = try await useCase.execute()
@@ -69,14 +69,14 @@ final class BrowseHomeUseCaseTests: XCTestCase {
     }
 
     func testBrowseHomeEmpty() async throws {
-        let mock = MockInnerTubeRepository()
+        let mock = MockMusicCatalogRepository()
         let useCase = BrowseHomeUseCase(repository: mock)
         let result = try await useCase.execute()
         XCTAssertTrue(result.sections.isEmpty)
     }
 
     func testBrowseHomeThrows() async {
-        let mock = MockInnerTubeRepository()
+        let mock = MockMusicCatalogRepository()
         mock.shouldThrow = true
 
         let useCase = BrowseHomeUseCase(repository: mock)

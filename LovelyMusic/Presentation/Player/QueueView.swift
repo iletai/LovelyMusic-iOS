@@ -11,12 +11,9 @@ struct QueueView: View {
         let rowHeight: CGFloat = 64
         let nowPlaying: CGFloat = playerVM.currentSong != nil ? 90 : 0
         let upNextHeader: CGFloat = !upNextSongs.isEmpty ? 32 : 0
-        let autoplayHeader: CGFloat = !autoplaySongs.isEmpty ? 32 : 0
         let visibleUpNext = CGFloat(min(upNextSongs.count, 6))
-        let visibleAutoplay = CGFloat(min(autoplaySongs.count, 3))
         let chrome: CGFloat = 96
         return chrome + nowPlaying + upNextHeader + visibleUpNext * rowHeight
-            + autoplayHeader + visibleAutoplay * rowHeight
     }
 
     var body: some View {
@@ -61,16 +58,6 @@ struct QueueView: View {
                         }
                     }
 
-                    // Autoplay section — system-suggested songs with dimmed styling
-                    if !autoplaySongs.isEmpty {
-                        Section {
-                            ForEach(Array(autoplaySongs.enumerated()), id: \.element.id) { offset, song in
-                                autoplayRow(song: song, offset: offset)
-                            }
-                        } header: {
-                            autoplayHeader
-                        }
-                    }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
@@ -120,52 +107,6 @@ struct QueueView: View {
         let idx = playerVM.currentIndex
         guard idx + 1 < queue.count else { return [] }
         return ContentPreferences.filteredSongs(Array(queue[(idx + 1)...]))
-    }
-
-    private var autoplaySongs: [Song] {
-        guard playerVM.isAutoplayEnabled else { return [] }
-        return ContentPreferences.filteredSongs(playerVM.autoplayQueue)
-    }
-
-    @ViewBuilder
-    private var autoplayHeader: some View {
-        HStack {
-            Label("Autoplay", systemImage: "sparkles")
-            Spacer()
-            Button { playerVM.toggleAutoplay() } label: {
-                Image(systemName: playerVM.isAutoplayEnabled ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(Theme.Colors.brandGradientStart)
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
-    @ViewBuilder
-    private func autoplayRow(song: Song, offset: Int) -> some View {
-        SongRowView(song: song, isPlaying: false, onTap: {
-            playerVM.playFromAutoplayQueue(at: offset)
-            dismiss()
-        })
-        .opacity(0.7)
-        .contextMenu {
-            Button { playerVM.moveToTop(song: song) } label: {
-                Label("Play Next", systemImage: "text.line.first.and.arrowtriangle.forward")
-            }
-            Button { playerVM.addToQueue(song) } label: {
-                Label("Add to Queue", systemImage: "text.badge.plus")
-            }
-            Button { songForPlaylist = song } label: {
-                Label("Add to Playlist", systemImage: "text.badge.plus")
-            }
-        }
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button { playerVM.addToQueue(song) } label: {
-                Label("Add to Queue", systemImage: "plus")
-            }
-            .tint(Theme.Colors.brandGradientStart)
-        }
-        .listRowBackground(Theme.Colors.backgroundSecondary)
-        .staggeredAppear(index: offset)
     }
 
     @ViewBuilder

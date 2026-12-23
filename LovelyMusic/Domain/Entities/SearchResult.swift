@@ -5,9 +5,8 @@ struct SearchResult {
     let albums: [Album]
     let artists: [Artist]
     let playlists: [Playlist]
-    let continuation: String?
 
-    static let empty = SearchResult(songs: [], albums: [], artists: [], playlists: [], continuation: nil)
+    static let empty = SearchResult(songs: [], albums: [], artists: [], playlists: [])
 }
 
 enum SearchFilter: CaseIterable {

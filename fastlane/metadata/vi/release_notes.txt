@@ -1,5 +1,4 @@
-• Cải thiện độ ổn định khi phát nhạc và tải bài hát nhanh hơn.
-• Tối ưu hiệu năng và độ mượt mà khi tìm kiếm.
-• Bổ sung tính năng Tiếp tục nghe (Continue Listening) giúp nghe lại bài hát trước đó dễ dàng.
-• Nâng cấp trải nghiệm phát nhạc trên CarPlay và hàng đợi phát.
-• Tinh chỉnh giao diện, cuộn mượt hơn và sửa một số lỗi nhỏ.
+• LovelyMusic nay phát nhạc từ Apple Music qua MusicKit của Apple: xem bảng xếp hạng, tìm kiếm danh mục và mở album, nghệ sĩ, danh sách phát.
+• Nghe trọn bài khi có Apple Music; bản xem trước 30 giây nếu chưa đăng ký.
+• Lời bài hát đồng bộ, CarPlay, hàng đợi, hẹn giờ tắt và danh sách phát lưu trên thiết bị.
+• Gỡ bỏ các nguồn nội dung khác, tính năng tải xuống và cấu hình từ xa.

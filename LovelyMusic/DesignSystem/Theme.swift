@@ -179,22 +179,15 @@ enum Theme {
     }
 
     // MARK: - Animation Presets
-    // SAFETY: These backing vars use nonisolated(unsafe) because:
-    // 1. Writes occur ONLY from MainActor context (DIContainer.init → FeatureFlagManager.init,
-    //    and FeatureFlagManager.fetchFlags via await MainActor.run)
-    // 2. Reads occur ONLY from SwiftUI views (main thread)
-    // 3. After app launch, values are effectively read-only
-    // Using @MainActor would cascade isolation requirements into the Domain layer.
-    // All 60+ call sites using Theme.AnimationPresets automatically pick up CMS values.
     enum AnimationPresets {
-        nonisolated(unsafe) static var bouncyResponse: Double = 0.3  // anim_bouncy_response
-        nonisolated(unsafe) static var bouncyDamping: Double = 0.6  // anim_bouncy_damping
-        nonisolated(unsafe) static var smoothResponse: Double = 0.4  // anim_smooth_response
-        nonisolated(unsafe) static var smoothDamping: Double = 0.8  // anim_smooth_damping
-        nonisolated(unsafe) static var playerResponse: Double = 0.5  // anim_player_response
-        nonisolated(unsafe) static var playerDamping: Double = 0.85  // anim_player_damping
-        nonisolated(unsafe) static var gentleDuration: Double = 0.25  // anim_gentle_duration
-        nonisolated(unsafe) static var crossfadeDuration: Double = 0.3  // anim_fade_duration
+        static let bouncyResponse = 0.3
+        static let bouncyDamping = 0.6
+        static let smoothResponse = 0.4
+        static let smoothDamping = 0.8
+        static let playerResponse = 0.5
+        static let playerDamping = 0.85
+        static let gentleDuration = 0.25
+        static let crossfadeDuration = 0.3
 
         static var bouncy: Animation {
             .spring(response: bouncyResponse, dampingFraction: bouncyDamping)

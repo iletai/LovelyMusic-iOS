@@ -10,7 +10,7 @@ struct OnboardingView: View {
     private let pages: [OnboardingPage] = [
         OnboardingPage(
             title: "Welcome to LovelyMusic",
-            subtitle: "Discover and stream millions of songs for free",
+            subtitle: "A beautiful player for your Apple Music",
             particleSymbols: ["♪", "♫", "♬", "♩"]
         ),
         OnboardingPage(
@@ -24,8 +24,8 @@ struct OnboardingView: View {
             particleSymbols: ["▪", "◆", "■", "◇"]
         ),
         OnboardingPage(
-            title: "Premium Experience",
-            subtitle: "Equalizer, lyrics, high quality audio & more",
+            title: "Synced Lyrics",
+            subtitle: "Follow along with real-time synced lyrics",
             particleSymbols: ["✦", "✧", "★", "⟡"]
         ),
     ]

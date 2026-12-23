@@ -25,10 +25,9 @@ final class HomeViewModelRefreshTimestampTests: XCTestCase {
 
     @MainActor
     func test_lastSuccessfulRefreshAt_isSet_afterSuccessfulLoad() async {
-        let mock = ControllableMockRepository()
+        let mock = MockMusicCatalogRepository()
         mock.homeResult = HomeResult(
-            sections: [MusicSection(title: "T", items: [])],
-            continuation: nil
+            sections: [MusicSection(title: "T", items: [])]
         )
         let vm = HomeViewModel(browseHomeUseCase: BrowseHomeUseCase(repository: mock))
 
@@ -46,10 +45,9 @@ final class HomeViewModelRefreshTimestampTests: XCTestCase {
 
     @MainActor
     func test_lastSuccessfulRefreshAt_isUpdated_onRefresh() async {
-        let mock = ControllableMockRepository()
+        let mock = MockMusicCatalogRepository()
         mock.homeResult = HomeResult(
-            sections: [MusicSection(title: "T", items: [])],
-            continuation: nil
+            sections: [MusicSection(title: "T", items: [])]
         )
         let vm = HomeViewModel(browseHomeUseCase: BrowseHomeUseCase(repository: mock))
 
@@ -75,10 +73,9 @@ final class HomeViewModelRefreshTimestampTests: XCTestCase {
 
     @MainActor
     func test_lastSuccessfulRefreshAt_isNotChanged_onFailedLoad() async {
-        let mock = ControllableMockRepository()
+        let mock = MockMusicCatalogRepository()
         mock.homeResult = HomeResult(
-            sections: [MusicSection(title: "OK", items: [])],
-            continuation: nil
+            sections: [MusicSection(title: "OK", items: [])]
         )
         let vm = HomeViewModel(browseHomeUseCase: BrowseHomeUseCase(repository: mock))
 

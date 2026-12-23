@@ -34,7 +34,7 @@ extension Color {
         )
     }
 
-    /// Initializes from a signed ARGB Int64 (YouTube InnerTube `leftStripeColor` format).
+    /// Initializes from a signed ARGB Int64 .
     init(argb value: Int64) {
         let unsigned = UInt32(truncatingIfNeeded: value)
         let r = Double((unsigned >> 16) & 0xFF) / 255
